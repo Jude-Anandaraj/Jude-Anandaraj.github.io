@@ -463,6 +463,15 @@
     flex-wrap: wrap;
   }
 
+  /* Cover and title on the first line, live badge and Open game below */
+  .game-stats-head > div {
+    flex: 1 1 calc(100% - 92px);
+  }
+
+  .game-stats .dl-feed p {
+    white-space: normal;
+  }
+
   .game-stats-cover {
     width: 72px;
     height: 48px;
