@@ -116,6 +116,8 @@
 }
 
 .profile-card {
+  /* Reset the page-wide `section { padding: 110px ... }` rule (the downloads card is a <section>) */
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--panel);
