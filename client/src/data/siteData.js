@@ -57,6 +57,7 @@ export const browserGames = [
   {
     slug: "twinlight",
     title: "Twinlight",
+    featured: true, // shown in the /play page spotlight
     category: "Colour-switch Platformer · Unity 6",
     badge: { text: "Play Now", live: true },
     description:

@@ -125,7 +125,8 @@ export default function PlayPage() {
     };
   }, []);
 
-  const [featured] = browserGames;
+  // The spotlight shows the game marked `featured` in siteData.js, or the first game.
+  const featured = browserGames.find((g) => g.featured) || browserGames[0];
 
   return (
     <>
