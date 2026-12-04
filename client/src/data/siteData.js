@@ -54,6 +54,45 @@ export const browserGames = [
     ],
     touchNote: "On phones: drag anywhere to swim and hold the Ping button to charge.",
   },
+  {
+    slug: "twinlight",
+    title: "Twinlight",
+    category: "Colour-switch Platformer · Unity 6",
+    badge: { text: "Play Now", live: true },
+    description:
+      "A lantern robot in a world where only one colour is solid at a time. Switch between teal and coral to make walls vanish and bridges appear, across four worlds and an Endless mode.",
+    designFocus:
+      "One switch changes the whole level. Four hand-built worlds, each checked by a bot that plays them with the game's own movement code, then Endless stages generated from tested pieces. Art, sound and music are all made in code.",
+    thumbnail: "/images/twinlight-cover.jpg",
+    thumbnailAlt: "Twinlight: a small robot stands between a solid teal wall and a faded coral wall under a night sky with an aurora",
+    playUrl: "/games/twinlight/",
+    playTitle: "Plays in the browser on desktop and mobile (about 17 MB)",
+    detailsLabel: "Design Specs",
+    details: [
+      { label: "Tools", value: "Unity 6, URP, C#, HLSL shaders" },
+      { label: "Focus", value: "Colour switching, precise platforming, procedural levels" },
+      { label: "Controls", value: "A and D to move, Space to jump, Shift to switch colour. Touch on phones" },
+    ],
+    // Shown on the /play page spotlight
+    stats: [
+      { label: "Download", value: "About 17 MB" },
+      { label: "Engine", value: "Unity 6 · URP" },
+      { label: "Runs on", value: "Desktop · Mobile" },
+    ],
+    howTo: [
+      { title: "Switch colour", text: "Teal and coral blocks take turns. Only the lit colour is solid; the other is an outline you can pass through." },
+      { title: "Find the shards", text: "Reach the beacon at the end of each world. Three star shards hide in every world: find them all within par time for an S rank." },
+      { title: "Go endless", text: "Clear all four worlds to open Endless: new stages that never run out, a little harder each time. Your hearts carry over." },
+    ],
+    controls: [
+      { action: "Move", keys: ["A", "D", "or", "Arrows"] },
+      { action: "Jump (hold for higher)", keys: ["Space", "or", "W"] },
+      { action: "Switch colour", keys: ["Shift", "or", "X"] },
+      { action: "Pause", keys: ["Esc", "or", "P"] },
+      { action: "Sound on or off", keys: ["M"] },
+    ],
+    touchNote: "On phones: arrows at the bottom left, jump and switch at the bottom right.",
+  },
 ];
 
 export const marqueeItems = [
