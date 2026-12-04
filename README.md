@@ -107,10 +107,10 @@ on the same cluster, so the real `JGRstudio` data is never touched.
 
 | Route | Who | What |
 |---|---|---|
-| `/` | everyone | Original one-page portfolio: hero (particles, typed role, HUD clock, count-up stats), Design Core, Featured Worlds, In Active Blockout, Education, Contact |
+| `/` | everyone | Original one-page portfolio: hero (particles, typed role, HUD clock, count-up stats), Design Core, Featured Worlds, Play Online, In Active Blockout, Education, Contact |
+| `/skills`, `/games`, `/upcoming`, `/education`, `/contact` | everyone | The home page, opened at that section. Old `/#section` links still work |
+| `/play` | everyone | Browser games (Hush), playable without an account |
 | `/projects` | everyone | All projects from MongoDB |
-| `/education` | everyone | Qualifications from MongoDB |
-| `/contact` | everyone | Contact channels + inquiry form |
 | `/assets` | everyone | 3D asset library (16 models, `<model-viewer>`, category filters, empty states). **Previews are open to everyone; downloading needs a signed-in account** |
 | `/signin`, `/signup` | guests | Authentication forms with validation |
 | `/profile` | signed in (user + admin) | **My Profile**: change name, email (needs current password) and password; own download history |

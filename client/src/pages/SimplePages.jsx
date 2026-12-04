@@ -2,8 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/api.js";
 import { useApiData } from "../hooks/effects.js";
-import { EducationSection, FeaturedProjects, UpcomingSection } from "../components/Sections.jsx";
-import ContactSection from "../components/ContactSection.jsx";
+import { FeaturedProjects, UpcomingSection } from "../components/Sections.jsx";
 
 /* Small banner used at the top of the stand-alone pages */
 function PageHero({ eyebrow, title, accent, text }) {
@@ -41,35 +40,6 @@ export function ProjectsPage() {
       <PageHero eyebrow="Project Archive" title="FEATURED" accent="WORLDS" text="Every world, prototype and blockout, loaded live from the database." />
       <FeaturedProjects projects={projects.data} loading={projects.loading} error={projects.error} onRetry={projects.reload} index="01" />
       <UpcomingSection projects={projects.data} loading={projects.loading} error={projects.error} onRetry={projects.reload} index="02" />
-    </main>
-  );
-}
-
-/** /education - qualifications from MongoDB */
-export function EducationPage() {
-  usePageTitle("Education");
-  const qualifications = useApiData(api.qualifications.list);
-  return (
-    <main>
-      <PageHero eyebrow="Training Log" title="EDU" accent="CATION" text="Programs, credentials and courses behind the work." />
-      <EducationSection
-        qualifications={qualifications.data}
-        loading={qualifications.loading}
-        error={qualifications.error}
-        onRetry={qualifications.reload}
-        index="01"
-      />
-    </main>
-  );
-}
-
-/** /contact - contact channels + inquiry form */
-export function ContactPage() {
-  usePageTitle("Contact");
-  const contacts = useApiData(api.contacts.list);
-  return (
-    <main className="contact-page">
-      <ContactSection contacts={contacts.data} loading={contacts.loading} error={contacts.error} />
     </main>
   );
 }

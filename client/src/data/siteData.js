@@ -3,7 +3,16 @@
  * (Projects, education and contact details come from MongoDB instead.)
  */
 
-export const typedRoles = ["Atmospheric Horror", "Level Design", "World Building", "3D Assets"];
+/* Clean addresses that open the home page at a section: /games -> #games, and so on */
+export const sectionRoutes = {
+  "/skills": "skills",
+  "/games": "games",
+  "/upcoming": "upcoming",
+  "/education": "education",
+  "/contact": "contact",
+};
+
+export const typedRoles =["Atmospheric Horror", "Level Design", "World Building", "3D Assets"];
 
 /* Play Online section: games that run in the browser (files in public/games/) */
 export const browserGames = [

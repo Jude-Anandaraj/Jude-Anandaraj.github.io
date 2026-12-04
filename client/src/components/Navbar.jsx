@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 import Icon from "./Icon.jsx";
+import { sectionRoutes } from "../data/siteData.js";
 
 /* Avatar button with a small dropdown: who is signed in, their role, admin link, sign out. */
 function AccountMenu({ user, isAdmin, onLogout }) {
@@ -74,8 +75,8 @@ function AccountMenu({ user, isAdmin, onLogout }) {
 }
 
 /*
- * Main navigation. Home-page links point at section anchors (/#skills ...),
- * so the original single-page layout keeps working. The pill indicator slides
+ * Main navigation. Home-page links use clean section addresses (/skills, /games ...)
+ * that open the single-page layout at that section. The pill indicator slides
  * behind the active link, and the menu changes with the auth state:
  *   guest -> Sign In (Sign Up is linked from there)
  *   user  -> account menu (name, role, sign out)
@@ -83,13 +84,13 @@ function AccountMenu({ user, isAdmin, onLogout }) {
  */
 const LINKS = [
   { id: "home", label: "Home", to: "/" },
-  { id: "skills", label: "Design Core", to: "/#skills" },
+  { id: "skills", label: "Design Core", to: "/skills" },
   { id: "games", label: "Featured Worlds", to: "/games", route: "/projects" },
   { id: "assets", label: "3D Assets", to: "/assets", route: "/assets" },
   { id: "play", label: "Play Online", to: "/play", route: "/play" },
-  { id: "upcoming", label: "Upcoming", to: "/#upcoming" },
-  { id: "education", label: "Education", to: "/#education", route: "/education" },
-  { id: "contact", label: "Contact", to: "/#contact", route: "/contact", cta: true },
+  { id: "upcoming", label: "Upcoming", to: "/upcoming" },
+  { id: "education", label: "Education", to: "/education" },
+  { id: "contact", label: "Contact", to: "/contact", cta: true },
 ];
 
 const HOME_SECTIONS = ["home", "skills", "games", "play", "upcoming", "education", "contact"];
@@ -105,7 +106,7 @@ export default function Navbar() {
   const indicatorRef = useRef(null);
   const linkRefs = useRef({});
 
-  const onHome = location.pathname === "/" || location.pathname === "/games";
+  const onHome = location.pathname === "/" || location.pathname in sectionRoutes;
 
   // Which nav item is active: the visible section on the home page, otherwise the route
   let activeId = null;
@@ -239,7 +240,7 @@ export default function Navbar() {
         </li>
 
         <li>
-          <Link to="/#contact" {...linkProps("contact", "nav-cta")}>
+          <Link to="/contact" {...linkProps("contact", "nav-cta")}>
             Contact
           </Link>
         </li>

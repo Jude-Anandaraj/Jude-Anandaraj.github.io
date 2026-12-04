@@ -4,7 +4,8 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import AssetsPage from "./pages/AssetsPage.jsx";
 import PlayPage from "./pages/PlayPage.jsx";
-import { ContactPage, EducationPage, NotFoundPage, ProjectsPage } from "./pages/SimplePages.jsx";
+import { NotFoundPage, ProjectsPage } from "./pages/SimplePages.jsx";
+import { sectionRoutes } from "./data/siteData.js";
 import { SignInPage, SignUpPage } from "./pages/AuthPages.jsx";
 import AdminDashboard from "./admin/AdminDashboard.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
@@ -14,13 +15,13 @@ export default function App() {
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
+        {/* /skills, /games, /upcoming, /education, /contact open the home page at that section */}
+        {Object.keys(sectionRoutes).map((path) => (
+          <Route key={path} path={path.slice(1)} element={<HomePage />} />
+        ))}
         <Route path="projects" element={<ProjectsPage />} />
-        <Route path="education" element={<EducationPage />} />
-        <Route path="contact" element={<ContactPage />} />
         <Route path="assets" element={<AssetsPage />} />
         <Route path="play" element={<PlayPage />} />
-        {/* /games opens the home page at Featured Worlds */}
-        <Route path="games" element={<HomePage />} />
         <Route path="signin" element={<SignInPage />} />
         <Route path="signup" element={<SignUpPage />} />
         <Route

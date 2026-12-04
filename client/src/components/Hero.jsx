@@ -224,7 +224,7 @@ export default function Hero({ featuredCount, assetCount, upcomingCount }) {
         </div>
       </div>
 
-      <Link to="/#skills" className="scroll-indicator" aria-label="Scroll down">
+      <Link to="/skills" className="scroll-indicator" aria-label="Scroll down">
         <span className="mouse">
           <span className="wheel" />
         </span>

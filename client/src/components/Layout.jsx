@@ -5,9 +5,8 @@ import LoadingScreen from "./LoadingScreen.jsx";
 import CursorEffects, { ScrollProgress } from "./CursorEffects.jsx";
 import { MediaModalProvider } from "./MediaModal.jsx";
 import Icon from "./Icon.jsx";
+import { sectionRoutes } from "../data/siteData.js";
 
-/* Clean addresses that open a home-page section, e.g. /games -> Featured Worlds */
-const SECTION_ROUTES = { "/games": "games" };
 
 /*
  * Scrolls to "#section" links and section routes (also after the section's data finishes loading),
@@ -25,24 +24,48 @@ function ScrollManager() {
   }, [pathname, search, hash, navigate]);
 
   useEffect(() => {
-    const sectionId = hash ? decodeURIComponent(hash.slice(1)) : SECTION_ROUTES[pathname.replace(/\/+$/, "")];
-    if (!sectionId) {
+    const id = hash ? decodeURIComponent(hash.slice(1)) : sectionRoutes[pathname.replace(/\/+$/, "")];
+    if (!id) {
       window.scrollTo({ top: 0, behavior: "instant" });
       return undefined;
     }
-    const id = sectionId;
     let tries = 0;
     let timer;
+    let settleTimer;
+    let observer;
+    const USER_INPUT = ["wheel", "touchstart", "keydown", "mousedown"];
+
+    // Projects and education load from the API after the scroll starts and push the lower sections down.
+    // Keep the section in view while the page above it grows, until the visitor scrolls or 3 seconds pass.
+    const stopSettling = () => {
+      observer?.disconnect();
+      clearTimeout(settleTimer);
+      USER_INPUT.forEach((type) => window.removeEventListener(type, stopSettling));
+    };
+
     const attempt = () => {
       const target = document.getElementById(id);
-      if (target) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else if (tries++ < 40) {
-        timer = setTimeout(attempt, 50);
+      if (!target) {
+        if (tries++ < 40) timer = setTimeout(attempt, 50);
+        return;
       }
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      let height = document.body.offsetHeight;
+      observer = new ResizeObserver(() => {
+        // Only when the page height really changed (the first callback fires right away)
+        if (document.body.offsetHeight === height) return;
+        height = document.body.offsetHeight;
+        target.scrollIntoView({ behavior: "instant", block: "start" });
+      });
+      observer.observe(document.body);
+      USER_INPUT.forEach((type) => window.addEventListener(type, stopSettling, { passive: true }));
+      settleTimer = setTimeout(stopSettling, 3000);
     };
     attempt();
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      stopSettling();
+    };
     // key: clicking the same section link again scrolls there again
   }, [pathname, hash, key]);
 
