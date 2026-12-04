@@ -2038,6 +2038,15 @@ footer {
 }
 
 /* Respect users who prefer less motion */
+/* Very narrow phones (iPhone SE): number above the title so long titles such as Qualifications fit */
+@media (max-width: 360px) {
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
