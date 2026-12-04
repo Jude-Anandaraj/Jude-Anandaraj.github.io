@@ -7,6 +7,20 @@ The JGR Studios portfolio (originally a static HTML/CSS/JS site) converted into 
 - **React 19 + Vite + React Router** front end that keeps the original JGR look and interactions
 - **Role-based access**: `admin` has full CRUD, `user` can only view, guests can view and send the contact form
 
+## Live site
+
+**https://jude-anandaraj.github.io**
+
+| Part | Hosted on | How it updates |
+|---|---|---|
+| React site (`client/`) | GitHub Pages | `.github/workflows/pages.yml` builds it on every push to `main`, with `VITE_API_URL=https://jgr-studios.onrender.com` |
+| Express API (`server/`) | Render (`render.yaml`) | Render redeploys on every push to `main` |
+| Database | MongoDB Atlas, project "JGR Studios Portfolio" | — |
+
+The site and the API are on different domains, so the browser keeps the sign-in token and sends it as
+`Authorization: Bearer` (the cookie is still used when the site and API share a domain, e.g. local dev).
+Browser games live in `client/public/games/` and are served as plain files (Hush: `/games/hush/`).
+
 ---
 
 ## 1. Requirements
