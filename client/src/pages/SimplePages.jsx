@@ -34,7 +34,7 @@ function usePageTitle(title) {
 /** /projects - all projects from MongoDB */
 export function ProjectsPage() {
   usePageTitle("Projects");
-  const projects = useApiData(api.projects.list);
+  const projects = useApiData(api.projects.list, { cacheKey: "projects" });
   return (
     <main>
       <PageHero eyebrow="Project Archive" title="FEATURED" accent="WORLDS" text="Every world, prototype and blockout, loaded live from the database." />

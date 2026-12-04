@@ -9,9 +9,9 @@ import { browserGames } from "../data/siteData.js";
 
 /** The original single-page JGR Studios site, now fed by the Express/MongoDB API. */
 export default function HomePage() {
-  const projects = useApiData(api.projects.list);
-  const qualifications = useApiData(api.qualifications.list);
-  const contacts = useApiData(api.contacts.list);
+  const projects = useApiData(api.projects.list, { cacheKey: "projects" });
+  const qualifications = useApiData(api.qualifications.list, { cacheKey: "qualifications" });
+  const contacts = useApiData(api.contacts.list, { cacheKey: "contacts" });
 
   // Featured Worlds stat counts the project cards plus the browser games
   const featuredCount = projects.data.filter((p) => p.status !== "upcoming").length + browserGames.length;

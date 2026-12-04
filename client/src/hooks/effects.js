@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import snapshot from "virtual:api-snapshot";
 
 /* Media-query flags that the original script.js read once at start-up */
 export const prefersReducedMotion = () =>
@@ -123,13 +124,36 @@ export function useCountUp(target, start) {
   return value;
 }
 
+const CACHE_PREFIX = "jgr_cache_";
+
+function readCache(key) {
+  try {
+    const value = JSON.parse(localStorage.getItem(CACHE_PREFIX + key));
+    return Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(key, value) {
+  try {
+    localStorage.setItem(CACHE_PREFIX + key, JSON.stringify(value));
+  } catch {
+    /* storage full or blocked: the page still works, it just waits for the API next time */
+  }
+}
+
 /**
  * Loads data from an API function. Returns { data, loading, error, reload }.
  * The loader is called again whenever reload() is used.
+ * With cacheKey, the page starts from the last copy this browser saw (or the copy baked into the
+ * build), so it shows at once even while the API wakes up; the live answer then replaces it.
  */
-export function useApiData(loader, initialData = []) {
-  const [data, setData] = useState(initialData);
-  const [loading, setLoading] = useState(true);
+export function useApiData(loader, { cacheKey, initialData = [] } = {}) {
+  const [saved] = useState(() => (cacheKey && (readCache(cacheKey) || snapshot[cacheKey])) || null);
+  const hasCopy = useRef(Boolean(saved));
+  const [data, setData] = useState(saved || initialData);
+  const [loading, setLoading] = useState(!saved);
   const [error, setError] = useState("");
   const [version, setVersion] = useState(0);
   const loaderRef = useRef(loader);
@@ -137,17 +161,23 @@ export function useApiData(loader, initialData = []) {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
+    if (!hasCopy.current) setLoading(true);
     setError("");
     loaderRef
       .current()
-      .then((result) => active && setData(result))
-      .catch((err) => active && setError(err.message || "Could not load data"))
+      .then((result) => {
+        if (!active) return;
+        setData(result);
+        hasCopy.current = true;
+        if (cacheKey) writeCache(cacheKey, result);
+      })
+      // Keep showing the saved copy if the API cannot be reached
+      .catch((err) => active && !hasCopy.current && setError(err.message || "Could not load data"))
       .finally(() => active && setLoading(false));
     return () => {
       active = false;
     };
-  }, [version]);
+  }, [version, cacheKey]);
 
   const reload = useCallback(() => setVersion((v) => v + 1), []);
   return { data, loading, error, reload };
