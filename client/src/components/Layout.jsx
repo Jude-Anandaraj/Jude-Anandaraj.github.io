@@ -1,24 +1,36 @@
 import { useEffect } from "react";
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "./Navbar.jsx";
 import LoadingScreen from "./LoadingScreen.jsx";
 import CursorEffects, { ScrollProgress } from "./CursorEffects.jsx";
 import { MediaModalProvider } from "./MediaModal.jsx";
 import Icon from "./Icon.jsx";
 
+/* Clean addresses that open a home-page section, e.g. /games -> Featured Worlds */
+const SECTION_ROUTES = { "/games": "games" };
+
 /*
- * Scrolls to "#section" links (also after the section's data finishes loading),
+ * Scrolls to "#section" links and section routes (also after the section's data finishes loading),
  * and to the top when the page changes.
  */
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const { pathname, search, hash, key } = useLocation();
+  const navigate = useNavigate();
+
+  // GitHub Pages opens folders as /games/ - show the address without the trailing slash
+  useEffect(() => {
+    if (pathname.length > 1 && pathname.endsWith("/")) {
+      navigate(`${pathname.replace(/\/+$/, "")}${search}${hash}`, { replace: true });
+    }
+  }, [pathname, search, hash, navigate]);
 
   useEffect(() => {
-    if (!hash) {
+    const sectionId = hash ? decodeURIComponent(hash.slice(1)) : SECTION_ROUTES[pathname.replace(/\/+$/, "")];
+    if (!sectionId) {
       window.scrollTo({ top: 0, behavior: "instant" });
       return undefined;
     }
-    const id = decodeURIComponent(hash.slice(1));
+    const id = sectionId;
     let tries = 0;
     let timer;
     const attempt = () => {
@@ -31,7 +43,8 @@ function ScrollManager() {
     };
     attempt();
     return () => clearTimeout(timer);
-  }, [pathname, hash]);
+    // key: clicking the same section link again scrolls there again
+  }, [pathname, hash, key]);
 
   return null;
 }

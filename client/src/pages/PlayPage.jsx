@@ -191,7 +191,7 @@ export default function PlayPage() {
             Each game downloads when you press play, then runs entirely in the page. Use a recent version of Chrome,
             Edge, Firefox or Safari on desktop or mobile, and play with sound on for the best experience. Looking for the
             bigger projects?{" "}
-            <Link to="/#games">See the Featured Worlds</Link>.
+            <Link to="/games">See the Featured Worlds</Link>.
           </p>
         </Reveal>
       </section>

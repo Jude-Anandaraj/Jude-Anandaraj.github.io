@@ -205,7 +205,7 @@ export default function Hero({ featuredCount, assetCount, upcomingCount }) {
         </p>
 
         <div className="hero-buttons">
-          <Link to="/#games" className="btn primary magnetic" ref={exploreRef}>
+          <Link to="/games" className="btn primary magnetic" ref={exploreRef}>
             <span>Explore Worlds</span>
             <Icon name="arrow" />
           </Link>

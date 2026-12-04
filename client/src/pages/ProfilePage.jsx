@@ -222,7 +222,7 @@ function MyDownloads({ items }) {
           <Icon name="download" />
           <h3>No downloads yet</h3>
           <p>
-            Browse the <Link to="/assets">3D asset library</Link> or the <Link to="/#games">featured games</Link> to get started.
+            Browse the <Link to="/assets">3D asset library</Link> or the <Link to="/games">featured games</Link> to get started.
           </p>
         </div>
       ) : (

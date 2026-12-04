@@ -84,7 +84,7 @@ function AccountMenu({ user, isAdmin, onLogout }) {
 const LINKS = [
   { id: "home", label: "Home", to: "/" },
   { id: "skills", label: "Design Core", to: "/#skills" },
-  { id: "games", label: "Featured Worlds", to: "/#games", route: "/projects" },
+  { id: "games", label: "Featured Worlds", to: "/games", route: "/projects" },
   { id: "assets", label: "3D Assets", to: "/assets", route: "/assets" },
   { id: "play", label: "Play Online", to: "/play", route: "/play" },
   { id: "upcoming", label: "Upcoming", to: "/#upcoming" },
@@ -105,7 +105,7 @@ export default function Navbar() {
   const indicatorRef = useRef(null);
   const linkRefs = useRef({});
 
-  const onHome = location.pathname === "/";
+  const onHome = location.pathname === "/" || location.pathname === "/games";
 
   // Which nav item is active: the visible section on the home page, otherwise the route
   let activeId = null;

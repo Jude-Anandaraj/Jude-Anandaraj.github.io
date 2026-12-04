@@ -19,6 +19,8 @@ export default function App() {
         <Route path="contact" element={<ContactPage />} />
         <Route path="assets" element={<AssetsPage />} />
         <Route path="play" element={<PlayPage />} />
+        {/* /games opens the home page at Featured Worlds */}
+        <Route path="games" element={<HomePage />} />
         <Route path="signin" element={<SignInPage />} />
         <Route path="signup" element={<SignUpPage />} />
         <Route
