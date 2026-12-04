@@ -308,7 +308,7 @@ if (canvas) {
 const typedRole = $("#typed-role");
 
 if (typedRole && !reduceMotion) {
-  const roles = ["Level Designer", "World Builder", "Level Artist", "3D Asset Creator"];
+  const roles = ["Atmospheric Horror", "Level Design", "World Building", "3D Assets"];
   let roleIndex = 0;
   let charIndex = roles[0].length;
   let deleting = true;
