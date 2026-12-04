@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv } from "vite";
@@ -15,7 +16,24 @@ export default defineConfig(({ mode }) => {
   const target = process.env.API_TARGET || `http://localhost:${rootEnv.PORT || 3000}`;
 
   return {
-    plugins: [react()],
+    plugins: [
+      react(),
+      {
+        // GitHub Pages only serves real files. Copying index.html into a folder per page lets links
+        // such as /signin or /assets open directly (status 200); 404.html covers anything else.
+        name: "github-pages-routes",
+        closeBundle() {
+          const dist = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "dist");
+          const index = path.join(dist, "index.html");
+          if (!fs.existsSync(index)) return;
+          fs.copyFileSync(index, path.join(dist, "404.html"));
+          for (const route of ["assets", "projects", "education", "contact", "signin", "signup", "profile", "admin"]) {
+            fs.mkdirSync(path.join(dist, route), { recursive: true });
+            fs.copyFileSync(index, path.join(dist, route, "index.html"));
+          }
+        },
+      },
+    ],
     server: {
       port: 5180,
       strictPort: true, // fail clearly instead of silently moving to another port

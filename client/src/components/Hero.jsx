@@ -209,6 +209,9 @@ export default function Hero({ featuredCount, assetCount, upcomingCount }) {
             <span>Explore Worlds</span>
             <Icon name="arrow" />
           </Link>
+          <Link to="/#play" className="btn secondary magnetic">
+            <span>Play Online</span>
+          </Link>
           <Link to="/assets" className="btn secondary magnetic" ref={assetsRef}>
             <span>View 3D Assets</span>
           </Link>

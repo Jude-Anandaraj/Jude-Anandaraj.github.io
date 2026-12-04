@@ -86,12 +86,13 @@ const LINKS = [
   { id: "skills", label: "Design Core", to: "/#skills" },
   { id: "games", label: "Featured Worlds", to: "/#games", route: "/projects" },
   { id: "assets", label: "3D Assets", to: "/assets", route: "/assets" },
+  { id: "play", label: "Play Online", to: "/#play" },
   { id: "upcoming", label: "Upcoming", to: "/#upcoming" },
   { id: "education", label: "Education", to: "/#education", route: "/education" },
   { id: "contact", label: "Contact", to: "/#contact", route: "/contact", cta: true },
 ];
 
-const HOME_SECTIONS = ["home", "skills", "games", "upcoming", "education", "contact"];
+const HOME_SECTIONS = ["home", "skills", "games", "play", "upcoming", "education", "contact"];
 
 export default function Navbar() {
   const { user, isSignedIn, isAdmin, signout } = useAuth();

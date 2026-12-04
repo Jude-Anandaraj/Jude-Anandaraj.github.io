@@ -649,3 +649,73 @@
   }
 }
 
+
+/* =========================================================
+   PLAY ONLINE
+========================================================= */
+
+.section-intro {
+  max-width: 60ch;
+  margin: -32px 0 40px;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Cards keep their normal width here even when there is only one game */
+.play-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+}
+
+.play-next {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 320px;
+  padding: 40px 30px;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.play-next svg {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  margin-bottom: 6px;
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+
+.play-next-index {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--text-3);
+}
+
+.play-next-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.play-next-text {
+  max-width: 28ch;
+  font-size: 14px;
+  color: var(--text-3);
+}
+

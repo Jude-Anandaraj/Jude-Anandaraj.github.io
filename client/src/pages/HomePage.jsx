@@ -1,10 +1,11 @@
 import Hero from "../components/Hero.jsx";
 import DesignCore, { Marquee } from "../components/DesignCore.jsx";
-import { EducationSection, FeaturedProjects, UpcomingSection } from "../components/Sections.jsx";
+import { EducationSection, FeaturedProjects, PlayOnlineSection, UpcomingSection } from "../components/Sections.jsx";
 import ContactSection from "../components/ContactSection.jsx";
 import api from "../api/api.js";
 import { useApiData } from "../hooks/effects.js";
 import { assets } from "../data/assets.js";
+import { browserGames } from "../data/siteData.js";
 
 /** The original single-page JGR Studios site, now fed by the Express/MongoDB API. */
 export default function HomePage() {
@@ -12,7 +13,8 @@ export default function HomePage() {
   const qualifications = useApiData(api.qualifications.list);
   const contacts = useApiData(api.contacts.list);
 
-  const featuredCount = projects.data.filter((p) => p.status !== "upcoming").length;
+  // Featured Worlds stat counts the project cards plus the browser games
+  const featuredCount = projects.data.filter((p) => p.status !== "upcoming").length + browserGames.length;
   const upcomingCount = projects.data.filter((p) => p.status === "upcoming").length;
 
   return (
@@ -26,6 +28,7 @@ export default function HomePage() {
         error={projects.error}
         onRetry={projects.reload}
       />
+      <PlayOnlineSection />
       <UpcomingSection
         projects={projects.data}
         loading={projects.loading}

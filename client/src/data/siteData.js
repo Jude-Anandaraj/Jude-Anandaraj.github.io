@@ -5,6 +5,30 @@
 
 export const typedRoles = ["Atmospheric Horror", "Level Design", "World Building", "3D Assets"];
 
+/* Play Online section: games that run in the browser (files in public/games/) */
+export const browserGames = [
+  {
+    slug: "hush",
+    title: "Hush",
+    category: "Echolocation · Stealth · Unity 6",
+    badge: { text: "Play Now", live: true },
+    description:
+      "A lantern fish in a pitch-dark trench. Every sonar ping lights the rocks, pearls and eels for a moment, but the blind eels hear it too and swim toward the sound.",
+    designFocus:
+      "One mechanic with a trade-off: seeing costs safety. A custom sonar shader sweeps light across the seabed, and levels, creatures and sounds are all generated in code.",
+    thumbnail: "/images/hush-cover.jpg",
+    thumbnailAlt: "Hush: a lantern fish lights a dark trench with a sonar ring while a blind red eel coils nearby",
+    playUrl: "/games/hush/",
+    playTitle: "Plays in the browser on desktop and mobile (about 16 MB)",
+    detailsLabel: "Design Specs",
+    details: [
+      { label: "Tools", value: "Unity 6, URP, C#, HLSL shaders" },
+      { label: "Focus", value: "Sound as sight, risk and reward, procedural levels" },
+      { label: "Controls", value: "Mouse or WASD to swim, hold to charge a ping. Touch on phones" },
+    ],
+  },
+];
+
 export const marqueeItems = [
   "Unity",
   "ProBuilder",

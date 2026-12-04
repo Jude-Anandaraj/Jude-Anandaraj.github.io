@@ -93,7 +93,8 @@ export async function changePassword(req, res) {
 
   const token = signToken(user);
   res.cookie(TOKEN_COOKIE, token, cookieOptions(token));
-  res.json({ success: true, message: "Password changed. Other devices have been signed out." });
+  // The new token is also returned for clients that send it as a Bearer header (site hosted on another domain)
+  res.json({ success: true, message: "Password changed. Other devices have been signed out.", data: { token } });
 }
 
 /** GET /api/downloads/mine   (signed in) - the member's own download history */

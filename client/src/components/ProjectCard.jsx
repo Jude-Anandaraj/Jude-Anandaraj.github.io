@@ -18,14 +18,14 @@ const STATUS_BADGE = {
  * Download / Trailer / Design Specs buttons, and the expandable details pane
  * with a screenshot gallery that opens in the modal.
  */
-export default function ProjectCard({ project, index }) {
+export default function ProjectCard({ project, index, indexPrefix = "W" }) {
   const cardRef = useRef(null);
   const [open, setOpen] = useState(false);
   const openMedia = useMediaModal();
   const paneId = useId();
   useTilt(cardRef, { tilt: true });
 
-  const badge = STATUS_BADGE[project.status] || STATUS_BADGE["in-development"];
+  const badge = project.badge || STATUS_BADGE[project.status] || STATUS_BADGE["in-development"];
   const hasDetails = project.details?.length > 0 || project.images?.length > 0;
   const number = String(index + 1).padStart(2, "0");
 
@@ -43,7 +43,9 @@ export default function ProjectCard({ project, index }) {
         <span className="card-badge">
           {badge.live && <span className="status-dot live" />} {badge.text}
         </span>
-        <span className="card-index">W—{number}</span>
+        <span className="card-index">
+          {indexPrefix}—{number}
+        </span>
       </div>
 
       <div className="card-content">
@@ -58,6 +60,20 @@ export default function ProjectCard({ project, index }) {
         )}
 
         <div className="card-actions">
+          {/* Browser games (Play Online section) open in a new tab */}
+          {project.playUrl && (
+            <a
+              className="btn card-btn primary"
+              href={project.playUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={project.playTitle || undefined}
+            >
+              <Icon name="play" />
+              Play in Browser
+            </a>
+          )}
+
           {(project.hasDownload || project.downloadUrl) && (
             <DownloadGate
               className="btn card-btn primary"

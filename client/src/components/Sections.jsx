@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import Reveal, { SectionHead } from "./Reveal.jsx";
 import ProjectCard from "./ProjectCard.jsx";
+import Icon from "./Icon.jsx";
 import { useCountUp, useInView } from "../hooks/effects.js";
+import { browserGames } from "../data/siteData.js";
 
 /* Loading / error / empty messages shared by the data-driven sections */
 export function DataState({ loading, error, empty, emptyText, onRetry }) {
@@ -133,7 +135,31 @@ function UpcomingCard({ project, index }) {
 }
 
 /** 03 // In Development - projects with status "upcoming" */
-export function UpcomingSection({ projects, loading, error, onRetry, index = "03" }) {
+/** 03 // Play Online - small browser games (no download or account needed) */
+export function PlayOnlineSection({ index = "03" }) {
+  return (
+    <section id="play" className="section">
+      <SectionHead index={index} label="Play Online" title="Browser Games" />
+      <Reveal as="p" className="section-intro">
+        Small, complete games you can play right here. No download or account: they run in the browser on desktop and
+        mobile.
+      </Reveal>
+      <div className="grid play-grid">
+        {browserGames.map((game, i) => (
+          <ProjectCard key={game.slug} project={game} index={i} indexPrefix="P" />
+        ))}
+        <Reveal className="play-next" aria-label="More browser games coming">
+          <span className="play-next-index">P—{String(browserGames.length + 1).padStart(2, "0")}</span>
+          <Icon name="plus" />
+          <p className="play-next-title">Next game in development</p>
+          <p className="play-next-text">New browser games land here as they ship.</p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+export function UpcomingSection({ projects, loading, error, onRetry, index = "04" }) {
   const upcoming = projects.filter((p) => p.status === "upcoming");
   return (
     <section id="upcoming" className="section">
@@ -155,7 +181,7 @@ export function UpcomingSection({ projects, loading, error, onRetry, index = "03
 }
 
 /** 04 // Education - qualifications loaded from MongoDB */
-export function EducationSection({ qualifications, loading, error, onRetry, index = "04" }) {
+export function EducationSection({ qualifications, loading, error, onRetry, index = "05" }) {
   return (
     <section id="education" className="section">
       <SectionHead index={index} label="Education" title="Qualifications" />

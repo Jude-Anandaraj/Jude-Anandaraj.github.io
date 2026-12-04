@@ -66,9 +66,13 @@ export default function DownloadGate({ href, countKey, className, children, titl
       href={href}
       className={className}
       title={title}
-      onClick={() => {
+      onClick={(event) => {
+        // Sent through the API with the sign-in token, so it also works on the GitHub Pages site
+        event.preventDefault();
         forgetDownloadCounts();
+        const fileName = new URL(href, window.location.href).searchParams.get("file")?.split("/").pop();
         toast.info(`Download started: ${itemName || "file"}`);
+        api.downloads.start(href, fileName).catch((err) => toast.error(err.message));
       }}
     >
       <Icon name="download" />

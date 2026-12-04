@@ -31,6 +31,8 @@ export async function downloadGame(req, res) {
   if (!project.downloadUrl) throw ApiError.notFound("This project has no download yet");
 
   await logDownload(req.user, "game", project._id.toString(), project.title);
+  // ?format=json returns the link instead of redirecting (used when the site runs on another domain)
+  if (req.query.format === "json") return res.json({ success: true, data: { url: project.downloadUrl } });
   res.redirect(302, project.downloadUrl);
 }
 
