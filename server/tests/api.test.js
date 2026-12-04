@@ -18,6 +18,7 @@ import Qualification from "../models/Qualification.js";
 import Contact from "../models/Contact.js";
 import Inquiry from "../models/Inquiry.js";
 import Download from "../models/Download.js";
+import GamePlay from "../models/GamePlay.js";
 
 requireEnv(["mongoUri", "jwtSecret"]);
 
@@ -502,6 +503,61 @@ describe("profile (name, email, password)", () => {
     const r = await call("GET", "/api/downloads/mine", { cookie });
     assert.equal(r.status, 200);
     assert.deepEqual(r.json.data, []);
+  });
+});
+
+describe("browser game plays (Play Online)", () => {
+  const GUEST = "guest-visitor-0001";
+  const MEMBER = "member-visitor-0002";
+  // The game page sends text/plain (no CORS preflight)
+  const plain = (body) => ({ body: JSON.stringify(body), headers: { "Content-Type": "text/plain" } });
+  let guestPlay;
+
+  test("unknown game or a bad visitor id -> 400", async () => {
+    assert.equal((await call("POST", "/api/plays", plain({ game: "nope", visitorId: GUEST }))).status, 400);
+    assert.equal((await call("POST", "/api/plays", plain({ game: "hush", visitorId: "x" }))).status, 400);
+  });
+
+  test("a guest play is counted without an account and checks in", async () => {
+    const r = await call("POST", "/api/plays", plain({ game: "hush", visitorId: GUEST }));
+    assert.equal(r.status, 201);
+    guestPlay = r.json.data.id;
+    const ping = await call("POST", `/api/plays/${guestPlay}/ping`, plain({ visitorId: GUEST }));
+    assert.equal(ping.status, 200);
+    assert.equal((await call("POST", `/api/plays/${guestPlay}/ping`, plain({ visitorId: MEMBER }))).status, 404, "other visitor");
+    assert.equal((await call("POST", "/api/plays/not-an-id/ping", plain({ visitorId: GUEST }))).status, 400);
+  });
+
+  test("a signed-in member's play is linked to their account (JSON body works too)", async () => {
+    const r = await call("POST", "/api/plays", { body: { game: "hush", visitorId: MEMBER }, cookie: userCookie });
+    assert.equal(r.status, 201);
+    const play = await GamePlay.findById(r.json.data.id).lean();
+    assert.equal(play.userName, USER.name);
+  });
+
+  test("a session that went quiet is over -> 410", async () => {
+    const r = await call("POST", "/api/plays", plain({ game: "hush", visitorId: GUEST }));
+    const old = new Date(Date.now() - 10 * 60 * 1000);
+    await GamePlay.findByIdAndUpdate(r.json.data.id, { startedAt: old, lastSeen: old });
+    assert.equal((await call("POST", `/api/plays/${r.json.data.id}/ping`, plain({ visitorId: GUEST }))).status, 410);
+  });
+
+  test("admin sees plays, players and who is playing now; others cannot", async () => {
+    assert.equal((await call("GET", "/api/admin/plays")).status, 401);
+    assert.equal((await call("GET", "/api/admin/plays", { cookie: userCookie })).status, 403);
+    const r = await call("GET", "/api/admin/plays?tz=America/Toronto", { cookie: adminCookie });
+    assert.equal(r.status, 200);
+    const hush = r.json.data.games.find((g) => g.slug === "hush");
+    assert.equal(hush.total, 3);
+    assert.equal(hush.players, 2);
+    assert.equal(hush.members, 1);
+    assert.equal(hush.playingNow, 2, "the quiet session is not live");
+    assert.ok(hush.recent.some((p) => p.player === USER.name && p.member));
+    assert.ok(hush.recent.some((p) => p.player === "Guest" && !p.member));
+
+    const stats = await call("GET", "/api/admin/stats", { cookie: adminCookie });
+    assert.equal(stats.json.data.plays, 3);
+    assert.equal(stats.json.data.playingNow, 2);
   });
 });
 

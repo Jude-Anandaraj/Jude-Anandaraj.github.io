@@ -13,6 +13,7 @@ import contactRoutes from "./routes/contactRoutes.js";
 import inquiryRoutes from "./routes/inquiryRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import downloadRoutes from "./routes/downloadRoutes.js";
+import playRoutes from "./routes/playRoutes.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
 const app = express();
@@ -56,6 +57,7 @@ app.use("/api/contacts", contactRoutes);
 app.use("/api/inquiries", inquiryRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/downloads", downloadRoutes);
+app.use("/api/plays", playRoutes);
 
 // Unknown API URLs -> JSON 404
 app.use(["/api", "/auth"], notFound);

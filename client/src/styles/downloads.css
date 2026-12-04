@@ -358,3 +358,113 @@
     animation: none;
   }
 }
+
+/* =========================================
+   GAMES (admin): browser game plays
+========================================= */
+
+.game-stats + .game-stats {
+  margin-top: 34px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+}
+
+.game-stats-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.game-stats-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.game-stats-head h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  margin: 2px 0;
+}
+
+.game-stats-cover {
+  width: 96px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font: 11px var(--font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+
+.live-badge .status-dot {
+  background: var(--text-3);
+  box-shadow: none;
+  animation: none;
+}
+
+.live-badge.on {
+  color: #2bff88;
+  border-color: rgba(43, 255, 136, 0.35);
+  background: rgba(43, 255, 136, 0.08);
+}
+
+.live-badge.on .status-dot {
+  background: #2bff88;
+  box-shadow: 0 0 10px #2bff88;
+  animation: blink 1.8s ease-in-out infinite;
+}
+
+.live-badge.small {
+  padding: 3px 9px;
+  font-size: 10px;
+}
+
+/* Chart and session list side by side (the Downloads console stacks its feed below) */
+.game-stats-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.game-stats-grid .dl-feed-card {
+  grid-column: auto;
+}
+
+.game-stats-grid .dl-feed {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.avatar.sm.guest {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-3);
+}
+
+@media (max-width: 1000px) {
+  .game-stats-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .game-stats-head {
+    flex-wrap: wrap;
+  }
+
+  .game-stats-cover {
+    width: 72px;
+    height: 48px;
+  }
+}

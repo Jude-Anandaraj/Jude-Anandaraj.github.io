@@ -55,6 +55,8 @@
       <p id="error"></p>
     </div>
   </main>
+  <script src="../config.js"></script>
+  <script src="../tracker.js" data-game="hush"></script>
   <script>
   {
     const canvas = document.getElementById('game');
@@ -87,6 +89,7 @@
       }).then(unity => {
         loader.style.display = 'none';
         canvas.focus();
+        if (window.JGRTracker) JGRTracker.start(); // count the play for the admin Games tab
         document.getElementById('fs').onclick = () => unity.SetFullscreen(1);
       }).catch(err => fail(String(err)));
     };

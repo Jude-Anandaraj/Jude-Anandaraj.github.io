@@ -31,6 +31,9 @@ export default defineConfig(({ mode }) => {
             fs.mkdirSync(path.join(dist, route), { recursive: true });
             fs.copyFileSync(index, path.join(dist, route, "index.html"));
           }
+          // The browser games are plain files, so they get the API address (for play counts) from games/config.js
+          const apiUrl = (loadEnv(mode, path.dirname(dist), "VITE_").VITE_API_URL || "").replace(/\/$/, "");
+          fs.writeFileSync(path.join(dist, "games", "config.js"), `window.JGR_API_URL = ${JSON.stringify(apiUrl)};\n`);
         },
       },
     ],

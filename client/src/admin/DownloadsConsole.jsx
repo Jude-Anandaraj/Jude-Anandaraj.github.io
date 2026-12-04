@@ -6,7 +6,7 @@ import { timeAgo } from "./time.js";
 const KIND = { game: "Game", model: "3D model" };
 
 /* Last 14 calendar days (local time), oldest first, filled with the server counts */
-function lastDays(daily) {
+export function lastDays(daily) {
   const byDay = Object.fromEntries((daily || []).map((d) => [d.day, d.count]));
   const days = [];
   for (let i = 13; i >= 0; i--) {

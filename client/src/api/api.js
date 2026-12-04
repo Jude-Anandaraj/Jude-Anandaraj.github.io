@@ -116,6 +116,8 @@ const api = {
     stats: () => request("/api/admin/stats").then((r) => r.data),
     downloads: () =>
       request(`/api/admin/downloads?tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC")}`).then((r) => r.data),
+    plays: () =>
+      request(`/api/admin/plays?tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC")}`).then((r) => r.data),
   },
   // Download links. The server requires sign-in; start() sends the token, so it works across domains.
   downloads: {

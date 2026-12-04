@@ -7,6 +7,7 @@ import { useToast } from "../components/Toast.jsx";
 import ResourceManager, { ConfirmDialog, SearchBox } from "./ResourceManager.jsx";
 import { contactResource, projectResource, qualificationResource } from "./resources.js";
 import DownloadsConsole from "./DownloadsConsole.jsx";
+import GamesConsole from "./GamesConsole.jsx";
 import { timeAgo } from "./time.js";
 
 const STATUSES = ["new", "read", "replied", "archived"];
@@ -222,6 +223,8 @@ function Overview({ stats, statsError, onRefresh, go }) {
 
   const kpis = [
     { id: "projects", icon: "cube", label: "Projects", value: stats?.projects, sub: `${stats?.upcoming ?? 0} in blockout` },
+    { id: "games", icon: "play", label: "Game plays", value: stats?.plays, sub: "browser games, all time" },
+    { id: "games", icon: "eye", label: "Playing now", value: stats?.playingNow, sub: "live in the last minute", hot: stats?.playingNow > 0 },
     { id: "education", icon: "book", label: "Qualifications", value: stats?.qualifications, sub: "education entries" },
     { id: "contacts", icon: "mail", label: "Contact channels", value: stats?.contacts, sub: "shown publicly" },
     { id: "inquiries", icon: "inbox", label: "Inquiries", value: stats?.inquiries, sub: `${stats?.newInquiries ?? 0} unread`, hot: stats?.newInquiries > 0 },
@@ -361,6 +364,7 @@ function Overview({ stats, statsError, onRefresh, go }) {
 const TABS = [
   { id: "overview", label: "Overview", icon: "grid" },
   { id: "projects", label: "Projects", icon: "cube" },
+  { id: "games", label: "Games", icon: "play" },
   { id: "education", label: "Education", icon: "book" },
   { id: "contacts", label: "Contacts", icon: "mail" },
   { id: "inquiries", label: "Inquiries", icon: "inbox" },
@@ -479,6 +483,7 @@ export default function AdminDashboard() {
           {tab === "education" && <ResourceManager resource={qualificationResource} onChanged={loadStats} autoNew={autoNew} />}
           {tab === "contacts" && <ResourceManager resource={contactResource} onChanged={loadStats} autoNew={autoNew} />}
           {tab === "inquiries" && <InquiryManager onChanged={loadStats} />}
+          {tab === "games" && <GamesConsole />}
           {tab === "downloads" && <DownloadsConsole />}
         </div>
       </div>
