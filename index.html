@@ -76,7 +76,7 @@
         <li><a href="#games">Featured Worlds</a></li>
         <li><a href="assets.html">3D Assets</a></li>
         <li><a href="#upcoming">Upcoming</a></li>
-        <li><a href="games/hush/">Play Hush</a></li>
+        <li><a href="#play">Play Online</a></li>
         <li><a href="#contact" class="nav-cta">Contact</a></li>
       </ul>
     </nav>
@@ -117,8 +117,8 @@
             <span>Explore Worlds</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
           </a>
-          <a href="games/hush/" class="btn secondary magnetic">
-            <span>Play Hush in Browser</span>
+          <a href="#play" class="btn secondary magnetic">
+            <span>Play Online</span>
           </a>
           <a href="assets.html" class="btn secondary magnetic">
             <span>View 3D Assets</span>
@@ -127,7 +127,7 @@
 
         <div class="hero-stats">
           <div class="stat">
-            <span class="stat-num" data-count="3">0</span>
+            <span class="stat-num" data-count="2">0</span>
             <span class="stat-label">Featured Worlds</span>
           </div>
           <div class="stat">
@@ -397,18 +397,38 @@
             </div>
           </div>
         </article>
+      </div>
+    </section>
 
-        <!-- PROJECT 3 -->
+    <!-- =========================
+         PLAY ONLINE
+    ========================== -->
+    <section id="play" class="section">
+      <div class="section-head">
+        <span class="section-index">03</span>
+        <div>
+          <p class="section-label">// Play Online</p>
+          <h2 class="section-title">Browser Games</h2>
+        </div>
+      </div>
+
+      <p class="section-intro reveal">
+        Small, complete games you can play right here. No download or account:
+        they run in the browser on desktop and mobile.
+      </p>
+
+      <div class="grid play-grid">
+        <!-- BROWSER GAME 1 -->
         <article class="card tilt reveal">
           <div class="card-glow" aria-hidden="true"></div>
           <div class="img-container">
             <img
-              src="images/hush-cover.svg"
-              alt="Hush: a lantern fish sends a sonar ring through a dark trench while a blind eel listens"
+              src="images/hush-cover.jpg"
+              alt="Hush: a lantern fish lights a dark trench with a sonar ring while a blind red eel coils nearby"
               loading="lazy"
             />
-            <span class="card-badge"><span class="status-dot live"></span> Play in Browser</span>
-            <span class="card-index">W—03</span>
+            <span class="card-badge"><span class="status-dot live"></span> Play Now</span>
+            <span class="card-index">P—01</span>
           </div>
 
           <div class="card-content">
@@ -431,7 +451,7 @@
             <div class="card-actions">
               <a
                 class="btn card-btn primary"
-                href="games/hush/index.html"
+                href="games/hush/"
                 target="_blank"
                 rel="noopener"
                 title="Plays in the browser on desktop and mobile (about 16 MB)"
@@ -453,20 +473,27 @@
               <ul>
                 <li><strong>Tools</strong><span>Unity 6, URP, C#, HLSL shaders</span></li>
                 <li><strong>Focus</strong><span>Sound as sight, risk and reward, procedural levels</span></li>
-                <li><strong>Platforms</strong><span>Browser, Windows, Android, iOS</span></li>
+                <li><strong>Controls</strong><span>Mouse or WASD to swim, hold to charge a ping. Touch on phones</span></li>
               </ul>
             </div>
           </div>
         </article>
+
+        <!-- Slot for the next browser game -->
+        <div class="play-next reveal" aria-label="More browser games coming">
+          <span class="play-next-index">P—02</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          <p class="play-next-title">Next game in development</p>
+          <p class="play-next-text">New browser games land here as they ship.</p>
+        </div>
       </div>
     </section>
-
     <!-- =========================
          UPCOMING PROJECT
     ========================== -->
     <section id="upcoming" class="section">
       <div class="section-head">
-        <span class="section-index">03</span>
+        <span class="section-index">04</span>
         <div>
           <p class="section-label">// In Development</p>
           <h2 class="section-title">In Active Blockout</h2>
