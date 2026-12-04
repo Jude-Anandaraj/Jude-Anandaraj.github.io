@@ -1,0 +1,375 @@
+/* =========================================
+   PLAY ONLINE PAGE (/play)
+   Reuses the 3D Assets hero, the project cards and the licence panel;
+   this file adds the perks row, the featured game spotlight and the guide.
+========================================= */
+
+.play-hero {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 35%, rgba(0, 229, 255, 0.1), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 15% 90%, rgba(255, 45, 85, 0.08), transparent 70%),
+    var(--bg);
+}
+
+.play-perks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+  list-style: none;
+}
+
+.play-perks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(7, 8, 12, 0.6);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.play-perks svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Spotlight ---------- */
+
+.play-spotlight {
+  padding: 70px var(--edge) 10px;
+}
+
+.spotlight-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: calc(var(--radius) + 6px);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(0, 229, 255, 0.07), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(255, 45, 85, 0.06), transparent 55%),
+    linear-gradient(160deg, #0d0f15, #07080c);
+  overflow: hidden;
+}
+
+.spotlight-panel::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 32px;
+  width: 64px;
+  height: 2px;
+  background: var(--cyan);
+  box-shadow: 0 0 14px var(--cyan-glow);
+}
+
+.spotlight-media {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #14161d;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.spotlight-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s var(--ease), filter 0.4s ease;
+}
+
+.spotlight-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(2, 2, 4, 0.55), transparent 45%);
+  pointer-events: none;
+}
+
+.spotlight-play {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: rgba(2, 2, 4, 0.55);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.35s var(--ease), background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.spotlight-play svg {
+  width: 26px;
+  height: 26px;
+  margin-left: 4px;
+  fill: var(--cyan);
+  stroke: none;
+}
+
+.spotlight-media:hover,
+.spotlight-media:focus-visible {
+  border-color: var(--border-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(0, 229, 255, 0.12);
+}
+
+.spotlight-media:hover img,
+.spotlight-media:focus-visible img {
+  transform: scale(1.04);
+}
+
+.spotlight-media:hover .spotlight-play,
+.spotlight-media:focus-visible .spotlight-play {
+  transform: scale(1.08);
+  background: var(--cyan);
+  box-shadow: 0 0 30px var(--cyan-glow);
+}
+
+.spotlight-media:hover .spotlight-play svg,
+.spotlight-media:focus-visible .spotlight-play svg {
+  fill: var(--bg);
+}
+
+.spotlight-media:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.spotlight-info h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: #ffffff;
+  margin: 6px 0 18px;
+}
+
+.spotlight-desc {
+  color: var(--text-2);
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 26px;
+}
+
+.spotlight-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.spotlight-stats > div {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.spotlight-stats dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-3);
+  margin-bottom: 6px;
+}
+
+.spotlight-stats dd {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text);
+}
+
+/* ---------- How to play + controls ---------- */
+
+.spotlight-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+  scroll-margin-top: 100px;
+}
+
+.guide-block {
+  padding: clamp(22px, 2.6vw, 32px);
+  border-radius: calc(var(--radius) + 2px);
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, #0b0d12, #07080c);
+}
+
+.guide-block .section-label {
+  margin-bottom: 20px;
+}
+
+.guide-steps {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+}
+
+.guide-steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.guide-num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: rgba(0, 229, 255, 0.06);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+.guide-steps h3 {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: #ffffff;
+  margin: 2px 0 6px;
+}
+
+.guide-steps p {
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.guide-controls {
+  list-style: none;
+}
+
+.guide-controls li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.guide-controls li:first-child {
+  padding-top: 0;
+}
+
+.guide-controls .keys {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
+
+.guide-controls kbd {
+  min-width: 30px;
+  padding: 5px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(0, 229, 255, 0.28);
+  border-bottom-width: 3px;
+  background: #0b1016;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  color: var(--text);
+}
+
+.guide-controls em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+.guide-note {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-3);
+}
+
+/* ---------- Library ---------- */
+
+.play-library {
+  padding: 90px var(--edge) 40px;
+}
+
+.license-panel a {
+  color: var(--cyan);
+}
+
+/* "View All Games" under the home page's Play Online section */
+.play-all {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 960px) {
+  .spotlight-panel,
+  .spotlight-guide {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .spotlight-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .guide-controls li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .guide-controls .keys {
+    justify-content: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-media,
+  .spotlight-media img,
+  .spotlight-play {
+    transition: none;
+  }
+}

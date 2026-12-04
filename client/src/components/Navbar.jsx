@@ -86,7 +86,7 @@ const LINKS = [
   { id: "skills", label: "Design Core", to: "/#skills" },
   { id: "games", label: "Featured Worlds", to: "/#games", route: "/projects" },
   { id: "assets", label: "3D Assets", to: "/assets", route: "/assets" },
-  { id: "play", label: "Play Online", to: "/#play" },
+  { id: "play", label: "Play Online", to: "/play", route: "/play" },
   { id: "upcoming", label: "Upcoming", to: "/#upcoming" },
   { id: "education", label: "Education", to: "/#education", route: "/education" },
   { id: "contact", label: "Contact", to: "/#contact", route: "/contact", cta: true },

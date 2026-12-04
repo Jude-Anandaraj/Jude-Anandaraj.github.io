@@ -26,6 +26,24 @@ export const browserGames = [
       { label: "Focus", value: "Sound as sight, risk and reward, procedural levels" },
       { label: "Controls", value: "Mouse or WASD to swim, hold to charge a ping. Touch on phones" },
     ],
+    // Shown on the /play page spotlight
+    stats: [
+      { label: "Download", value: "About 16 MB" },
+      { label: "Engine", value: "Unity 6 · URP" },
+      { label: "Runs on", value: "Desktop · Mobile" },
+    ],
+    howTo: [
+      { title: "Ping to see", text: "It is pitch dark. Hold to charge a ping and release it to light up rocks, pearls and eels for a moment." },
+      { title: "Gather the pearls", text: "Collect every pearl on the level. Taking the last one opens a vent: swim in to dive deeper." },
+      { title: "Stay quiet", text: "Eels are blind but hear every ping and swim toward the sound. Bigger pings reach further, and so do the eels." },
+    ],
+    controls: [
+      { action: "Swim", keys: ["W", "A", "S", "D", "or", "Arrows"] },
+      { action: "Charge a ping", keys: ["Space", "or", "Right mouse"] },
+      { action: "Pause", keys: ["P", "or", "Esc"] },
+      { action: "Sound on or off", keys: ["M"] },
+    ],
+    touchNote: "On phones: drag anywhere to swim and hold the Ping button to charge.",
   },
 ];
 

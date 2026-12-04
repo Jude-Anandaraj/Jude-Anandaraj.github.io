@@ -3,6 +3,7 @@ import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import AssetsPage from "./pages/AssetsPage.jsx";
+import PlayPage from "./pages/PlayPage.jsx";
 import { ContactPage, EducationPage, NotFoundPage, ProjectsPage } from "./pages/SimplePages.jsx";
 import { SignInPage, SignUpPage } from "./pages/AuthPages.jsx";
 import AdminDashboard from "./admin/AdminDashboard.jsx";
@@ -17,6 +18,7 @@ export default function App() {
         <Route path="education" element={<EducationPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="assets" element={<AssetsPage />} />
+        <Route path="play" element={<PlayPage />} />
         <Route path="signin" element={<SignInPage />} />
         <Route path="signup" element={<SignUpPage />} />
         <Route

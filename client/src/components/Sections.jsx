@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { Link } from "react-router-dom";
 import Reveal, { SectionHead } from "./Reveal.jsx";
 import ProjectCard from "./ProjectCard.jsx";
 import Icon from "./Icon.jsx";
@@ -155,6 +156,12 @@ export function PlayOnlineSection({ index = "03" }) {
           <p className="play-next-text">New browser games land here as they ship.</p>
         </Reveal>
       </div>
+      <Reveal className="play-all">
+        <Link to="/play" className="btn secondary magnetic">
+          <span>View All Games</span>
+          <Icon name="arrow" />
+        </Link>
+      </Reveal>
     </section>
   );
 }

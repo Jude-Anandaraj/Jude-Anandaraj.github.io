@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
           const index = path.join(dist, "index.html");
           if (!fs.existsSync(index)) return;
           fs.copyFileSync(index, path.join(dist, "404.html"));
-          for (const route of ["assets", "projects", "education", "contact", "signin", "signup", "profile", "admin"]) {
+          for (const route of ["assets", "play", "projects", "education", "contact", "signin", "signup", "profile", "admin"]) {
             fs.mkdirSync(path.join(dist, route), { recursive: true });
             fs.copyFileSync(index, path.join(dist, route, "index.html"));
           }

@@ -10,6 +10,7 @@ import "./styles/app.css";
 import "./styles/ui.css";
 import "./styles/downloads.css";
 import "./styles/profile.css";
+import "./styles/play.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
