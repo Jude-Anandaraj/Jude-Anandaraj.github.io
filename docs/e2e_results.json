@@ -1,0 +1,282 @@
+{
+  "results": [
+    {
+      "name": "Loader shows on first visit then hides",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Home hero renders with data-driven stats",
+      "ok": true,
+      "detail": "stats 2/16/1; nav Home | Design Core | Featured Worlds | 3D Assets | Upcoming | Education | Sign In | Contact"
+    },
+    {
+      "name": "Typed role + HUD clock animate",
+      "ok": true,
+      "detail": "clock 12:36:03 -> 12:36:04"
+    },
+    {
+      "name": "Particles canvas is drawing",
+      "ok": true,
+      "detail": "22324 lit pixels"
+    },
+    {
+      "name": "Design Core section (reveal + split title)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Featured projects load from MongoDB + achievement toast",
+      "ok": true,
+      "detail": "Escape Room, JGR: Justice Guardians Reborn"
+    },
+    {
+      "name": "Details pane expands with screenshot gallery",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Screenshot opens in modal; Esc closes",
+      "ok": true,
+      "detail": "no screenshots in this project's data (gallery hidden) - nothing to open"
+    },
+    {
+      "name": "Trailer modal shows coming-soon state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Upcoming section progress",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Education section loads qualifications",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contact section: DB email + copy button",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contact form client validation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contact form submits to /api/inquiries",
+      "ok": true,
+      "detail": "Thanks! Your message was sent."
+    },
+    {
+      "name": "3D Assets page: 16 models, counts, licence",
+      "ok": true,
+      "detail": "[00] [16] [00] [00] [00]"
+    },
+    {
+      "name": "Guest: downloads are locked and lead to Sign In",
+      "ok": true,
+      "detail": "16 locked models, game locked, API 401 · chip: no status line"
+    },
+    {
+      "name": "Asset filter: characters shows empty state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Old links redirect (/index.html, /assets.html)",
+      "ok": true,
+      "detail": "/assets, /"
+    },
+    {
+      "name": "404 page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Standalone /projects /education /contact pages",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Guest opening /admin is sent to Sign In",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Sign Up validation",
+      "ok": true,
+      "detail": "Name must be at least 2 characters; Enter a valid email address; Use at least 8 characters with a letter and a number; Passwords do not match"
+    },
+    {
+      "name": "Sign Up creates account -> Sign In",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Duplicate email: 'Email already exists' (live + on submit)",
+      "ok": true,
+      "detail": "Email already exists · ✓ Email is available"
+    },
+    {
+      "name": "Wrong password: 'Email and password do not match'",
+      "ok": true,
+      "detail": "Email and password do not match. Please try again."
+    },
+    {
+      "name": "User signs in; nav shows Logout + user role",
+      "ok": true,
+      "detail": "cookie hidden from JS (HttpOnly)"
+    },
+    {
+      "name": "User sees Access denied on /admin",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "User API write is refused with 403",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "name": "Signed-in user can download models and the game",
+      "ok": true,
+      "detail": "model 431248 bytes as attachment · game redirects to installer · chip: no status line"
+    },
+    {
+      "name": "Profile: open from account menu, shows details + download history",
+      "ok": true,
+      "detail": "E2E Test User · 2 downloads listed"
+    },
+    {
+      "name": "Profile: change name updates the navbar",
+      "ok": true,
+      "detail": "name saved · avatar ER"
+    },
+    {
+      "name": "Profile: email change asks for password; wrong password is rejected",
+      "ok": true,
+      "detail": "Current password is incorrect"
+    },
+    {
+      "name": "Profile: change password (wrong current rejected, then success)",
+      "ok": true,
+      "detail": "wrong current rejected · changed · still signed in"
+    },
+    {
+      "name": "Logout",
+      "ok": true,
+      "detail": "/auth/me -> 401 after logout"
+    },
+    {
+      "name": "Admin signs in -> Command Center with live totals",
+      "ok": true,
+      "detail": "totals 3/2/2/1/9/6"
+    },
+    {
+      "name": "Session restored after page reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin creates a project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "New project appears on public site",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin edits the project",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin deletes the project (styled confirm)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Education CRUD",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Contacts CRUD",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Inquiries: view, status change, delete",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin nav state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Admin Downloads console shows who downloaded what",
+      "ok": true,
+      "detail": "metrics 9 / 9 / 5 / 4/5 · 16 badges · no status line"
+    },
+    {
+      "name": "Mobile layout + menu",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [
+    "http://localhost:3110/ :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/ :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/ :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/ :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/ :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/ :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/assets :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/ :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/ :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/this-does-not-exist :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/this-does-not-exist :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/projects :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/projects :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/education :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/education :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/contact :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/contact :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/admin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/admin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signup :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signup :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signup :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signup :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/admin :: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "http://localhost:3110/profile :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "http://localhost:3110/profile :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "http://localhost:3110/ :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+    "http://localhost:3110/signin :: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ],
+  "userEmail": "e2e-user-1794936952312@example.com"
+}

@@ -1,20 +1,38 @@
 {
-  "name": "jgrgames",
+  "name": "jgr-studios-mern",
   "version": "1.0.0",
-  "description": "",
-  "homepage": "https://github.com/Jude-Anandaraj/Jude-Anandaraj.github.io#readme",
-  "bugs": {
-    "url": "https://github.com/Jude-Anandaraj/Jude-Anandaraj.github.io/issues"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Jude-Anandaraj/Jude-Anandaraj.github.io.git"
-  },
-  "license": "ISC",
-  "author": "",
-  "type": "commonjs",
-  "main": "assets.js",
+  "description": "JGR Studios portfolio converted to a MERN stack application (COMP229 Assignment 3)",
+  "type": "module",
+  "main": "server/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server/server.js",
+    "server": "nodemon --watch server server/server.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm:server\" \"npm:client\"",
+    "install:all": "npm install && npm install --prefix client",
+    "build": "npm run build --prefix client",
+    "seed:admin": "node server/scripts/seedAdmin.js",
+    "seed:portfolio": "node server/scripts/seedPortfolio.js",
+    "seed": "npm run seed:admin && npm run seed:portfolio",
+    "test": "node --test server/tests/api.test.js"
+  },
+  "author": "Jude Anandaraj",
+  "license": "ISC",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.9"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "nodemon": "^3.1.14"
   }
 }

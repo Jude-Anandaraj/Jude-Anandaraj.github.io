@@ -1,0 +1,303 @@
+/* =========================================================
+   MY PROFILE (/profile)
+========================================================= */
+
+.profile-page {
+  position: relative;
+  min-height: 100vh;
+  padding: 120px var(--edge) 90px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 50% 40% at 15% 0%, rgba(0, 229, 255, 0.08), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 100% 100%, rgba(124, 77, 255, 0.07), transparent 70%),
+    var(--bg);
+}
+
+.profile-page > .hero-grid {
+  opacity: 0.35;
+}
+
+.profile-shell {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 28px;
+  max-width: 1120px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+/* ---------- Summary card ---------- */
+.profile-summary {
+  position: sticky;
+  top: 110px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 32px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.12), transparent 60%),
+    var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-align: center;
+}
+
+.avatar.xl {
+  width: 92px;
+  height: 92px;
+  margin-bottom: 8px;
+  border-radius: 28px;
+  font-size: 30px;
+  box-shadow: 0 0 0 6px rgba(0, 229, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.avatar.xl.role-admin {
+  box-shadow: 0 0 0 6px rgba(255, 45, 85, 0.1), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.profile-summary h1 {
+  font: 700 22px var(--font-display);
+  overflow-wrap: anywhere;
+}
+
+.profile-email {
+  font-size: 13px;
+  color: var(--text-3);
+  overflow-wrap: anywhere;
+}
+
+.profile-facts {
+  display: grid;
+  gap: 0;
+  width: 100%;
+  margin: 18px 0 4px;
+  border-top: 1px solid var(--line);
+}
+
+.profile-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.profile-facts dt {
+  color: var(--text-3);
+}
+
+.profile-facts dd {
+  color: var(--text);
+  font-weight: 500;
+  text-align: right;
+}
+
+.profile-admin-link {
+  width: 100%;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+/* ---------- Main column ---------- */
+.profile-main {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+
+.profile-title {
+  margin-top: 6px;
+  font: 700 clamp(26px, 3vw, 36px) var(--font-display);
+}
+
+.profile-card {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.profile-card-head {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 24px 26px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-card-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(0, 229, 255, 0.1);
+  color: var(--cyan);
+}
+
+.profile-card-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.profile-card-head h2 {
+  font: 600 17px var(--font-display);
+  letter-spacing: 0.4px;
+}
+
+.profile-card-head p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.profile-fields {
+  display: grid;
+  gap: 18px;
+  padding: 22px 26px 24px;
+}
+
+.profile-fields .jgr-field {
+  margin: 0;
+}
+
+.profile-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.profile-confirm {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px dashed rgba(255, 200, 87, 0.35);
+  border-radius: 14px;
+  background: rgba(255, 200, 87, 0.04);
+  animation: toast-in 0.3s var(--ease) both;
+}
+
+.profile-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 16px 26px;
+  border-top: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+  border-radius: 0 0 20px 20px;
+}
+
+.profile-status {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.profile-actions {
+  display: flex;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.profile-actions .btn {
+  padding: 11px 22px;
+}
+
+.profile-actions .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Download history ---------- */
+.profile-card > .empty-panel,
+.profile-card > .skeleton-table {
+  margin: 22px 26px 26px;
+}
+
+.profile-downloads {
+  display: grid;
+  margin: 0;
+  padding: 8px 14px 14px;
+  list-style: none;
+}
+
+.profile-downloads li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.profile-downloads li + li {
+  border-top: 1px solid var(--line);
+}
+
+.profile-downloads li:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.profile-downloads strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.profile-downloads time {
+  font: 11px var(--font-mono);
+  color: var(--text-3);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .profile-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .profile-page {
+    padding-top: 96px;
+  }
+
+  .profile-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card-head,
+  .profile-fields,
+  .profile-card-foot {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .profile-actions {
+    width: 100%;
+  }
+
+  .profile-actions .btn {
+    flex: 1;
+  }
+}
