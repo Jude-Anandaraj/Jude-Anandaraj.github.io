@@ -133,6 +133,49 @@ export const browserGames = [
     ],
     touchNote: "Needs a keyboard and mouse: it does not run on phones.",
   },
+  {
+    slug: "ironyard",
+    title: "Ironyard",
+    category: "4 v 4 First-person Shooter · Unity 6",
+    badge: { text: "Play Now", live: true },
+    description:
+      "Two squads of four fight across a container port, first to 40 kills. Pick from four guns with red-dot sights or a scoped rifle, throw grenades, and race for the supply drops that every seven kills bring in. Play against bots, or with up to seven friends online.",
+    designFocus:
+      "A full team shooter built in code: bots that hold their range, flank and throw grenades, supply drops that turn a match, and online rooms of up to eight through a WebSocket relay on this site's server, where friends can split into both teams or team up against bots. Checked over 100 bot-played matches. Soldiers, guns, shaders, sound and music are all made in code.",
+    thumbnail: "/images/ironyard-cover.jpg",
+    thumbnailAlt: "Ironyard: three low-poly soldiers, one orange and two blue, running with rifles between grey container walls",
+    playUrl: "/games/ironyard/",
+    playTitle: "Plays in the browser on desktop, with a keyboard and mouse (about 17 MB)",
+    detailsLabel: "Design Specs",
+    details: [
+      { label: "Tools", value: "Unity 6, URP, C#, HLSL shaders, Node.js WebSocket relay" },
+      { label: "Focus", value: "Team deathmatch, bot squads, supply drops, online rooms of eight" },
+      { label: "Controls", value: "WASD to move, mouse to aim, click to fire, right-click to aim down sights" },
+    ],
+    stats: [
+      { label: "Download", value: "About 17 MB" },
+      { label: "Engine", value: "Unity 6 · URP" },
+      { label: "Runs on", value: "Desktop · Keyboard & mouse" },
+    ],
+    howTo: [
+      { title: "First to 40", text: "Two teams of four, Cobalt and Ember. The first team to 40 kills wins, or the leader when the clock runs out. Bots fill every empty slot." },
+      { title: "Supply drops", text: "Every seven kills calls a crate for your team. Hold F beside it to take the Hammer LMG, a hundred heavy rounds until you fall." },
+      { title: "Play with friends", text: "Host a room and share the 4-letter code. Split up across both teams, or pick Team up and fight the bots together." },
+    ],
+    controls: [
+      { action: "Move", keys: ["W", "A", "S", "D"] },
+      { action: "Aim and fire", keys: ["Mouse", "Click"] },
+      { action: "Aim down sights", keys: ["Right-click"] },
+      { action: "Reload", keys: ["R"] },
+      { action: "Switch gun", keys: ["1", "2", "or", "Wheel"] },
+      { action: "Grenade (hold to cook)", keys: ["G"] },
+      { action: "Sprint, crouch, jump", keys: ["Shift", "C", "Space"] },
+      { action: "Lean", keys: ["Q", "E"] },
+      { action: "Open the supply crate", keys: ["F"] },
+      { action: "Scores, pause", keys: ["Tab", "Esc"] },
+    ],
+    touchNote: "Needs a keyboard and mouse: it does not run on phones.",
+  },
 ];
 
 export const marqueeItems = [
