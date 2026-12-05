@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { WebSocketServer } from "ws";
+import { routeUpgrades } from "./upgrades.js";
 
 /*
  * Heatsink online duels: a small WebSocket relay at /heat.
@@ -36,11 +37,12 @@ export function attachHeatRelay(server, { origins = [] } = {}) {
   const rooms = new Map(); // code -> { players: [ws, ws?], created }
 
   const wss = new WebSocketServer({
-    server,
+    noServer: true,
     path: PATH,
     maxPayload: MAX_MESSAGE,
     verifyClient: ({ origin }) => !origin || allowed.has(origin),
   });
+  routeUpgrades(server, PATH, wss);
 
   const send = (ws, msg) => {
     if (ws && ws.readyState === ws.OPEN) ws.send(JSON.stringify(msg));

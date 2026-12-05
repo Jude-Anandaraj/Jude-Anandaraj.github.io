@@ -14,7 +14,7 @@
     "seed:admin": "node server/scripts/seedAdmin.js",
     "seed:portfolio": "node server/scripts/seedPortfolio.js",
     "seed": "npm run seed:admin && npm run seed:portfolio",
-    "test": "node --test server/tests/api.test.js server/tests/relay.test.js"
+    "test": "node --test server/tests/api.test.js server/tests/relay.test.js server/tests/yardRelay.test.js"
   },
   "author": "Jude Anandaraj",
   "license": "ISC",

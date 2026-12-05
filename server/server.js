@@ -2,6 +2,7 @@ import env, { requireEnv } from "./config/env.js";
 import { connectDatabase } from "./config/database.js";
 import app from "./app.js";
 import { attachHeatRelay } from "./realtime/heatRelay.js";
+import { attachYardRelay } from "./realtime/yardRelay.js";
 
 // Stop with a clear message if MONGODB_URI or JWT_SECRET are missing
 requireEnv(["mongoUri", "jwtSecret"]);
@@ -33,5 +34,10 @@ const server = app.listen(env.port, (err) => {
 // Online duels for the Heatsink web game (a WebSocket relay at /heat). The game page is served
 // from GitHub Pages, so that origin is allowed alongside the site's own.
 attachHeatRelay(server, {
+  origins: [...env.clientOrigin.split(","), "https://jude-anandaraj.github.io", "http://localhost:8080"],
+});
+
+// Online matches for the Ironyard web game (rooms of up to eight at /yard), same origins.
+attachYardRelay(server, {
   origins: [...env.clientOrigin.split(","), "https://jude-anandaraj.github.io", "http://localhost:8080"],
 });
