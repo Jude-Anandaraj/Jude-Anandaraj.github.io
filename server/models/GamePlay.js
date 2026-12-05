@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 /* Browser games that report plays (slug -> name). The game files live in client/public/games/<slug>/ */
-export const BROWSER_GAMES = { hush: "Hush", twinlight: "Twinlight" };
+export const BROWSER_GAMES = { hush: "Hush", twinlight: "Twinlight", heatsink: "Heatsink" };
 
 /*
  * GamePlay = one play session of a browser game. Anyone can play (no account needed):

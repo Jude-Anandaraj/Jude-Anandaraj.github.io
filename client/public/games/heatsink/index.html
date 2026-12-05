@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Heatsink: a first-person arena shooter where the gun runs on heat. Vent in the band for a shockwave, survive the drone waves, or duel a bot or a friend online.">
+  <title>Heatsink</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@800&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0a0c18; --ink: #f0f3ff; --dim: #969ebe; --teal: #2fd3c4; --coral: #ff6a3d; --line: #2e3656; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.4 Outfit, system-ui, sans-serif; overflow: hidden; }
+    body { display: grid; grid-template-rows: auto minmax(0, 1fr); }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 48px;
+             padding: 0 max(14px, env(safe-area-inset-left)) 0 max(14px, env(safe-area-inset-right)); border-bottom: 1px solid var(--line); }
+    header a, header button { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 14px; border-radius: 999px;
+             border: 1px solid var(--line); background: transparent; color: var(--ink); font: 500 14px Outfit, sans-serif; text-decoration: none; cursor: pointer; }
+    header a:hover, header button:hover { border-color: var(--teal); }
+    header a:focus-visible, header button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    header svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .name { font: 800 20px/1 Syne, sans-serif; letter-spacing: -.01em; }
+    .t { color: var(--teal); } .c { color: var(--coral); }
+    main { position: relative; min-height: 0; }
+    #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: var(--bg); outline: none; }
+    #loader { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 24px; background: var(--bg); }
+    #loader h1 { margin: 0; font: 800 clamp(48px, 9vw, 88px)/1 Syne, sans-serif; letter-spacing: -.02em; }
+    #loader p { margin: 0; color: var(--dim); max-width: 34ch; }
+    .bar { width: min(320px, 70vw); height: 6px; border-radius: 3px; background: #1a1f36; overflow: hidden; }
+    .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--teal), var(--coral)); transition: width .2s; }
+    #pct { font-variant-numeric: tabular-nums; color: var(--ink); }
+    #error { display: none; color: var(--coral); max-width: 42ch; }
+    @media (max-width: 520px) { .label { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../../play/" aria-label="Back to the portfolio">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span class="label">Portfolio</span>
+    </a>
+    <span class="name"><span class="c">Heat</span><span class="t">sink</span></span>
+    <button id="fs" type="button" aria-label="Play in fullscreen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="label">Fullscreen</span>
+    </button>
+  </header>
+  <main>
+    <canvas id="game" tabindex="-1" aria-label="Heatsink game"></canvas>
+    <div id="loader" role="status">
+      <h1><span class="c">Heat</span><span class="t">sink</span></h1>
+      <p>Charging the arena. The first load is about 17 MB. Click the game to aim with the mouse.</p>
+      <div class="bar"><i id="fill"></i></div>
+      <span id="pct">0%</span>
+      <p id="error"></p>
+    </div>
+  </main>
+  <script src="../config.js"></script>
+  <script src="../tracker.js" data-game="heatsink"></script>
+  <script>
+  {
+    const canvas = document.getElementById('game');
+    const loader = document.getElementById('loader');
+    const fill = document.getElementById('fill');
+    const pct = document.getElementById('pct');
+    const error = document.getElementById('error');
+    const build = 'Build';
+    const config = {
+      dataUrl: build + '/WebGL.data.unityweb',
+      frameworkUrl: build + '/WebGL.framework.js.unityweb',
+      codeUrl: build + '/WebGL.wasm.unityweb',
+      streamingAssetsUrl: 'StreamingAssets',
+      companyName: 'JGR Studios',
+      productName: 'Heatsink',
+      productVersion: '0.1.0',
+      showBanner: (msg, type) => { if (type === 'error') fail(msg); },
+    };
+    function fail(msg) {
+      error.textContent = 'The game could not start: ' + msg + ' Try a recent version of Chrome, Edge, Firefox or Safari.';
+      error.style.display = 'block';
+      loader.style.display = 'grid';
+    }
+    const script = document.createElement('script');
+    script.src = build + '/WebGL.loader.js';
+    script.onload = () => {
+      createUnityInstance(canvas, config, p => {
+        fill.style.width = (p * 100) + '%';
+        pct.textContent = Math.round(p * 100) + '%';
+      }).then(unity => {
+        loader.style.display = 'none';
+        canvas.focus();
+        if (window.JGRTracker) JGRTracker.start(); // count the play for the admin Games tab
+        document.getElementById('fs').onclick = () => unity.SetFullscreen(1);
+      }).catch(err => fail(String(err)));
+    };
+    script.onerror = () => fail('the game files did not load.');
+    document.body.appendChild(script);
+    canvas.addEventListener('pointerdown', () => canvas.focus());
+  }
+  </script>
+</body>
+</html>

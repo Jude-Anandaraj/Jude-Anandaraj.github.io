@@ -94,6 +94,45 @@ export const browserGames = [
     ],
     touchNote: "On phones: arrows at the bottom left, jump and switch at the bottom right.",
   },
+  {
+    slug: "heatsink",
+    title: "Heatsink",
+    category: "First-person Arena Shooter · Unity 6",
+    badge: { text: "Play Now", live: true },
+    description:
+      "A neon arena shooter where the gun has no ammo: it runs on heat. Vent while the needle is in the band for a perfect cool-down and a shockwave, survive waves of drones and bosses, or duel a bot or a friend online.",
+    designFocus:
+      "One risk-and-reward loop drives everything: fire until the gun is hot, then time the vent. Survival mode with upgrades and bosses, and a 1 v 1 duel against a bot or another player through a small WebSocket relay on this site's server. Models, shaders, sound and music are all made in code.",
+    thumbnail: "/images/heatsink-cover.jpg",
+    thumbnailAlt: "Heatsink: a glowing rifle in a dark round arena with banded pillars and a drone glowing violet in the distance",
+    playUrl: "/games/heatsink/",
+    playTitle: "Plays in the browser on desktop, with a keyboard and mouse (about 17 MB)",
+    detailsLabel: "Design Specs",
+    details: [
+      { label: "Tools", value: "Unity 6, URP, C#, HLSL shaders, Node.js WebSocket relay" },
+      { label: "Focus", value: "Heat and venting, wave survival, online 1 v 1 duels" },
+      { label: "Controls", value: "WASD to move, mouse to aim, click to fire, R or right-click to vent" },
+    ],
+    stats: [
+      { label: "Download", value: "About 17 MB" },
+      { label: "Engine", value: "Unity 6 · URP" },
+      { label: "Runs on", value: "Desktop · Keyboard & mouse" },
+    ],
+    howTo: [
+      { title: "Heat, not ammo", text: "Every shot heats the gun. Push it to 100% and it overheats and locks while it cools." },
+      { title: "Vent in the band", text: "Vent while the needle is inside the band for a perfect vent: the gun cools at once and a shockwave hits every drone near you." },
+      { title: "Survive or duel", text: "Survival brings waves of drones, upgrades and a boss every fifth wave. Versus is first to 10 against a bot or a friend with a room code." },
+    ],
+    controls: [
+      { action: "Move", keys: ["W", "A", "S", "D"] },
+      { action: "Aim and fire", keys: ["Mouse", "Click"] },
+      { action: "Vent", keys: ["R", "or", "Right-click"] },
+      { action: "Jump", keys: ["Space"] },
+      { action: "Dash", keys: ["Shift"] },
+      { action: "Pause", keys: ["Esc", "or", "P"] },
+    ],
+    touchNote: "Needs a keyboard and mouse: it does not run on phones.",
+  },
 ];
 
 export const marqueeItems = [
