@@ -1,6 +1,7 @@
 import env, { requireEnv } from "./config/env.js";
 import { connectDatabase } from "./config/database.js";
 import app from "./app.js";
+import { attachHeatRelay } from "./realtime/heatRelay.js";
 
 // Stop with a clear message if MONGODB_URI or JWT_SECRET are missing
 requireEnv(["mongoUri", "jwtSecret"]);
@@ -15,7 +16,7 @@ try {
 
 // Express 5 calls this callback with an error when the port cannot be opened,
 // so only report success when there is no error.
-app.listen(env.port, (err) => {
+const server = app.listen(env.port, (err) => {
   if (err) {
     if (err.code === "EADDRINUSE") {
       console.error(
@@ -27,4 +28,10 @@ app.listen(env.port, (err) => {
     throw err;
   }
   console.log(`JGR Studios API running on http://localhost:${env.port}`);
+});
+
+// Online duels for the Heatsink web game (a WebSocket relay at /heat). The game page is served
+// from GitHub Pages, so that origin is allowed alongside the site's own.
+attachHeatRelay(server, {
+  origins: [...env.clientOrigin.split(","), "https://jude-anandaraj.github.io", "http://localhost:8080"],
 });

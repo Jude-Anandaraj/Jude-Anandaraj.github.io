@@ -14,7 +14,7 @@
     "seed:admin": "node server/scripts/seedAdmin.js",
     "seed:portfolio": "node server/scripts/seedPortfolio.js",
     "seed": "npm run seed:admin && npm run seed:portfolio",
-    "test": "node --test server/tests/api.test.js"
+    "test": "node --test server/tests/api.test.js server/tests/relay.test.js"
   },
   "author": "Jude Anandaraj",
   "license": "ISC",
@@ -29,7 +29,8 @@
     "express": "^5.3.0",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.24.9"
+    "mongoose": "^8.24.9",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
     "concurrently": "^10.0.7",
