@@ -84,10 +84,13 @@
     window.addEventListener('unhandledrejection', e => { if (lockErr(e.reason)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
     window.addEventListener('error', e => { if (lockErr(e.error || e.message)) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
     const build = 'Build';
+    // Change this on every new build. The game files keep the same names, and GitHub Pages lets a
+    // browser reuse them for 10 minutes, so without it a browser can mix old and new files and crash.
+    const v = '?v=20261205b';
     const config = {
-      dataUrl: build + '/WebGL.data.unityweb',
-      frameworkUrl: build + '/WebGL.framework.js.unityweb',
-      codeUrl: build + '/WebGL.wasm.unityweb',
+      dataUrl: build + '/WebGL.data.unityweb' + v,
+      frameworkUrl: build + '/WebGL.framework.js.unityweb' + v,
+      codeUrl: build + '/WebGL.wasm.unityweb' + v,
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'JGR Studios',
       productName: 'Heatsink',
@@ -100,7 +103,7 @@
       loader.style.display = 'grid';
     }
     const script = document.createElement('script');
-    script.src = build + '/WebGL.loader.js';
+    script.src = build + '/WebGL.loader.js' + v;
     script.onload = () => {
       createUnityInstance(canvas, config, p => {
         fill.style.width = (p * 100) + '%';
