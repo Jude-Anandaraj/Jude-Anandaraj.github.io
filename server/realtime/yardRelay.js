@@ -15,14 +15,21 @@ import { routeUpgrades } from "./upgrades.js";
  *                      { t: "m", d: <anything> }                             { t: "roster", players: [{ slot, name }] }
  *                      { t: "leave" }                                        { t: "m", from, d }
  *                      { t: "ping" }                                         { t: "pong" }
+ *                      { t: "status" }                                       { t: "status", rooms, maxRooms, playing, maxPlaying }
  *                                                                            { t: "closed", msg }   (the host left)
- *                                                                            { t: "err", msg }
+ *                                                                            { t: "err", msg, full? }
+ *
+ * Capacity: the free Render instance has little CPU, so the relay takes at most maxRooms rooms and
+ * maxPlayers players at once (measured: one full room of eight relays about 900 messages a second).
+ * Anyone connected can send { t: "status" } to see how many rooms are free before hosting; when the
+ * server is full, host and join are refused with full: true and the same counts.
  */
 
 const PATH = "/yard";
 const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ"; // no I, L or O, so codes are easy to read out
 const ROOM_SIZE = 8;
-const MAX_ROOMS = 300;
+const MAX_ROOMS = 10;
+const MAX_PLAYERS = 40;
 const MAX_MESSAGE = 4096; // bytes
 const RATE = 140; // messages per second per player, with a burst of the same size
 const IDLE_LIMIT = 30 * 60 * 1000; // a host alone in a room for 30 minutes is let go
@@ -37,11 +44,12 @@ const cleanName = (name) =>
 /**
  * Attaches the relay to an existing HTTP server.
  * @param {import("node:http").Server} server
- * @param {{ origins?: string[] }} options - browser origins allowed to connect. Clients that send no
- *   Origin header (the desktop build) are always allowed.
+ * @param {{ origins?: string[], maxRooms?: number, maxPlayers?: number }} options - browser origins
+ *   allowed to connect (clients that send no Origin header, the desktop build, are always allowed),
+ *   and the capacity.
  * @returns {WebSocketServer}
  */
-export function attachYardRelay(server, { origins = [] } = {}) {
+export function attachYardRelay(server, { origins = [], maxRooms = MAX_ROOMS, maxPlayers = MAX_PLAYERS } = {}) {
   const allowed = new Set(origins.map((o) => o.trim()).filter(Boolean));
   const rooms = new Map(); // code -> { players: [ws...] in join order, alone: time the host was last alone }
 
@@ -65,6 +73,18 @@ export function attachYardRelay(server, { origins = [] } = {}) {
     }
     return null;
   };
+
+  const playerCount = () => {
+    let n = 0;
+    for (const room of rooms.values()) n += room.players.length;
+    return n;
+  };
+  // Rooms in use counts as all of them once the player limit is reached, so nobody is told a room is free
+  const status = () => {
+    const playing = playerCount();
+    return { t: "status", rooms: playing >= maxPlayers ? maxRooms : Math.min(rooms.size, maxRooms), maxRooms, playing, maxPlaying: maxPlayers };
+  };
+  const full = (msg) => ({ ...status(), t: "err", full: true, msg });
 
   const roster = (room) => {
     const msg = JSON.stringify({ t: "roster", players: room.players.map((p) => ({ slot: p.slot, name: p.name })) });
@@ -119,9 +139,11 @@ export function attachYardRelay(server, { origins = [] } = {}) {
       switch (msg.t) {
         case "ping":
           return send(ws, { t: "pong" });
+        case "status":
+          return send(ws, status());
         case "host": {
           leave(ws);
-          if (rooms.size >= MAX_ROOMS) return send(ws, { t: "err", msg: "The server is full. Try again soon." });
+          if (rooms.size >= maxRooms || playerCount() >= maxPlayers) return send(ws, full("Every room is in use right now."));
           const code = newCode();
           if (!code) return send(ws, { t: "err", msg: "Could not make a room. Try again." });
           ws.slot = 0;
@@ -138,6 +160,7 @@ export function attachYardRelay(server, { origins = [] } = {}) {
           if (!room) return send(ws, { t: "err", msg: "No room with that code." });
           if (room.players.includes(ws)) return send(ws, { t: "err", msg: "You are already in that room." });
           if (room.players.length >= ROOM_SIZE) return send(ws, { t: "err", msg: "That room is full." });
+          if (playerCount() >= maxPlayers) return send(ws, full("The server is full right now."));
           leave(ws);
           // The lowest free slot; 0 always belongs to the host
           const used = new Set(room.players.map((p) => p.slot));

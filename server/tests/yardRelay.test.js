@@ -118,6 +118,61 @@ describe("Ironyard relay", () => {
     assert.equal(outcome, "refused");
   });
 
+  test("status counts free rooms, and a full server refuses new rooms and players until one ends", async () => {
+    // A small server of its own: two rooms, three players
+    const small = http.createServer();
+    attachYardRelay(small, { maxRooms: 2, maxPlayers: 3 });
+    await new Promise((resolve) => small.listen(0, resolve));
+    const url = `ws://127.0.0.1:${small.address().port}/yard`;
+    const at = () => {
+      const ws = new WebSocket(url);
+      const inbox = [], waiting = [];
+      ws.on("message", (raw) => { const m = JSON.parse(raw.toString()); const w = waiting.shift(); if (w) w(m); else inbox.push(m); });
+      return {
+        ws,
+        open: () => new Promise((resolve, reject) => { ws.once("open", resolve); ws.once("error", reject); }),
+        send: (msg) => ws.send(JSON.stringify(msg)),
+        next: () => (inbox.length ? Promise.resolve(inbox.shift()) : new Promise((resolve) => waiting.push(resolve))),
+        async until(t) { for (;;) { const m = await this.next(); if (m.t === t || m.t === "err") return m; } },
+      };
+    };
+    const look = at(), h1 = at(), h2 = at(), j = at(), late = at();
+    await Promise.all([look, h1, h2, j, late].map((c) => c.open()));
+
+    look.send({ t: "status" });
+    assert.deepEqual(await look.next(), { t: "status", rooms: 0, maxRooms: 2, playing: 0, maxPlaying: 3 });
+
+    h1.send({ t: "host", name: "A" });
+    const { code } = await h1.until("room");
+    h2.send({ t: "host", name: "B" });
+    await h2.until("room");
+    look.send({ t: "status" });
+    assert.deepEqual(await look.until("status"), { t: "status", rooms: 2, maxRooms: 2, playing: 2, maxPlaying: 3 });
+
+    // Every room taken: a third host is refused with the counts
+    late.send({ t: "host", name: "C" });
+    const refused = await late.until("err");
+    assert.equal(refused.full, true);
+    assert.equal(refused.rooms, 2);
+
+    // One more player fills the server; after that even a room with space refuses a joiner
+    j.send({ t: "join", code, name: "J" });
+    assert.equal((await j.until("joined")).t, "joined");
+    late.send({ t: "join", code, name: "C" });
+    const noSpace = await late.until("err");
+    assert.equal(noSpace.full, true);
+    assert.equal(noSpace.playing, 3);
+
+    // A room ends: one is free again
+    h2.ws.close();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    look.send({ t: "status" });
+    assert.deepEqual(await look.until("status"), { t: "status", rooms: 1, maxRooms: 2, playing: 2, maxPlaying: 3 });
+
+    for (const c of [look, h1, j, late]) c.ws.close();
+    await new Promise((resolve) => small.close(resolve));
+  });
+
   test("a browser on an unknown site cannot connect", async () => {
     const outcome = await new Promise((resolve) => {
       const s = new WebSocket(base + "/yard", { headers: { Origin: "https://elsewhere.test" } });
