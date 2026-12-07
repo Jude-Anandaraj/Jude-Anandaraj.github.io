@@ -66,10 +66,12 @@
     const pct = document.getElementById('pct');
     const error = document.getElementById('error');
     const build = 'Build';
+    // Change this on every new build, so a browser never mixes cached old files with new ones.
+    const v = '?v=20261207d';
     const config = {
-      dataUrl: build + '/WebGL.data.unityweb',
-      frameworkUrl: build + '/WebGL.framework.js.unityweb',
-      codeUrl: build + '/WebGL.wasm.unityweb',
+      dataUrl: build + '/WebGL.data.unityweb' + v,
+      frameworkUrl: build + '/WebGL.framework.js.unityweb' + v,
+      codeUrl: build + '/WebGL.wasm.unityweb' + v,
       streamingAssetsUrl: 'StreamingAssets',
       companyName: 'JGR Studios',
       productName: 'Twinlight',
@@ -82,7 +84,7 @@
       loader.style.display = 'grid';
     }
     const script = document.createElement('script');
-    script.src = build + '/WebGL.loader.js';
+    script.src = build + '/WebGL.loader.js' + v;
     script.onload = () => {
       createUnityInstance(canvas, config, p => {
         fill.style.width = (p * 100) + '%';
