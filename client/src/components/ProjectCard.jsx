@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import Reveal from "./Reveal.jsx";
 import Icon from "./Icon.jsx";
 import { useMediaModal } from "./MediaModal.jsx";
@@ -72,6 +73,12 @@ export default function ProjectCard({ project, index, indexPrefix = "W" }) {
               <Icon name="play" />
               Play in Browser
             </a>
+          )}
+          {project.playUrl && project.slug && (
+            <Link className="btn card-btn tertiary" to={`/leaderboard/${project.slug}`}>
+              <Icon name="trophy" />
+              Leaderboard
+            </Link>
           )}
 
           {(project.hasDownload || project.downloadUrl) && (

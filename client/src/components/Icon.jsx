@@ -3,6 +3,12 @@ const paths = {
   arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
   download: <path d="M12 3v12M6 11l6 6 6-6M4 21h16" />,
   play: <path d="M7 4l13 8-13 8z" />,
+  trophy: (
+    <>
+      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z" />
+      <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
+    </>
+  ),
   up: <path d="M12 19V5M6 11l6-6 6 6" />,
   mail: (
     <>

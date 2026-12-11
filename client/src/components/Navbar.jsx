@@ -61,6 +61,9 @@ function AccountMenu({ user, isAdmin, onLogout }) {
         <Link to="/profile" className="account-item" role="menuitem">
           <Icon name="user" /> My profile
         </Link>
+        <Link to="/leaderboard" className="account-item" role="menuitem">
+          <Icon name="trophy" /> Leaderboards
+        </Link>
         {isAdmin && (
           <Link to="/admin" className="account-item" role="menuitem">
             <Icon name="grid" /> Command Center
@@ -114,6 +117,7 @@ export default function Navbar() {
   else {
     const match = LINKS.find((l) => l.route && location.pathname.startsWith(l.route));
     if (match) activeId = match.id;
+    else if (location.pathname.startsWith("/leaderboard")) activeId = "play";
     else if (location.pathname.startsWith("/admin")) activeId = "admin";
     else if (location.pathname === "/signin") activeId = "signin";
     else if (location.pathname === "/signup") activeId = "signup";

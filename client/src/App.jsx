@@ -9,6 +9,7 @@ import { sectionRoutes } from "./data/siteData.js";
 import { SignInPage, SignUpPage } from "./pages/AuthPages.jsx";
 import AdminDashboard from "./admin/AdminDashboard.jsx";
 import ProfilePage from "./pages/ProfilePage.jsx";
+import LeaderboardPage from "./pages/LeaderboardPage.jsx";
 
 export default function App() {
   return (
@@ -22,6 +23,8 @@ export default function App() {
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="assets" element={<AssetsPage />} />
         <Route path="play" element={<PlayPage />} />
+        <Route path="leaderboard" element={<LeaderboardPage />} />
+        <Route path="leaderboard/:game" element={<LeaderboardPage />} />
         <Route path="signin" element={<SignInPage />} />
         <Route path="signup" element={<SignUpPage />} />
         <Route

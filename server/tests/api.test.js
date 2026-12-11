@@ -19,6 +19,7 @@ import Contact from "../models/Contact.js";
 import Inquiry from "../models/Inquiry.js";
 import Download from "../models/Download.js";
 import GamePlay from "../models/GamePlay.js";
+import Score from "../models/Score.js";
 
 requireEnv(["mongoUri", "jwtSecret"]);
 
@@ -558,6 +559,107 @@ describe("browser game plays (Play Online)", () => {
     const stats = await call("GET", "/api/admin/stats", { cookie: adminCookie });
     assert.equal(stats.json.data.plays, 3);
     assert.equal(stats.json.data.playingNow, 2);
+  });
+});
+
+describe("leaderboards", () => {
+  const submit = (body, cookie) => call("POST", "/api/scores", { body, cookie });
+  // Each member may send to the same board once every 2 seconds; the tests step around that
+  const rewind = () => Score.updateMany({}, { lastSubmit: new Date(Date.now() - 60000) });
+
+  test("a guest cannot save a score", async () => {
+    assert.equal((await submit({ board: "hush", value: 500 })).status, 401);
+  });
+
+  test("a member saves a score, and only a better one replaces it", async () => {
+    let r = await submit({ board: "hush", value: 500, detail: "Depth 3" }, userCookie);
+    assert.equal(r.status, 201);
+    assert.deepEqual([r.json.data.best, r.json.data.rank, r.json.data.improved], [500, 1, true]);
+
+    r = await submit({ board: "hush", value: 300 }, userCookie);
+    assert.equal(r.status, 429, "too soon after the last one");
+
+    await rewind();
+    r = await submit({ board: "hush", value: 300, detail: "Depth 2" }, userCookie);
+    assert.equal(r.status, 200);
+    assert.deepEqual([r.json.data.best, r.json.data.improved], [500, false]);
+
+    await rewind();
+    r = await submit({ board: "hush", value: 900, detail: "Depth 5" }, userCookie);
+    assert.deepEqual([r.json.data.best, r.json.data.previous, r.json.data.improved], [900, 500, true]);
+  });
+
+  test("the board ranks members and shows only a first name and initial", async () => {
+    const r1 = await submit({ board: "hush", value: 700 }, adminCookie);
+    assert.equal(r1.json.data.rank, 2);
+    const r = await call("GET", "/api/scores/hush", { cookie: userCookie });
+    assert.equal(r.status, 200);
+    assert.equal(r.json.data.count, 2);
+    const [first, second] = r.json.data.entries;
+    assert.deepEqual([first.name, first.value, first.detail, first.you], ["Test U.", 900, "Depth 5", true]);
+    assert.deepEqual([second.name, second.value, second.you], ["Test A.", 700, false]);
+    assert.equal(r.json.data.me.rank, 1);
+    assert.ok(!JSON.stringify(r.json).includes("@"), "no email addresses on a public board");
+    const guest = await call("GET", "/api/scores/hush");
+    assert.equal(guest.json.data.me, null);
+  });
+
+  test("time boards rank the lowest time first, kept to a tenth", async () => {
+    await submit({ board: "twinlight-meadow", value: 40.26 }, userCookie);
+    const a = await submit({ board: "twinlight-meadow", value: 35 }, adminCookie);
+    assert.equal(a.json.data.rank, 1);
+    const r = await call("GET", "/api/scores/twinlight-meadow");
+    assert.deepEqual(r.json.data.entries.map((e) => e.value), [35, 40.3]);
+  });
+
+  test("total boards add every match together", async () => {
+    await submit({ board: "ironyard-kills", value: 10 }, userCookie);
+    await rewind();
+    const r = await submit({ board: "ironyard-kills", value: 5 }, userCookie);
+    assert.deepEqual([r.json.data.best, r.json.data.previous], [15, 10]);
+  });
+
+  test("impossible scores, unknown boards and bad values are refused", async () => {
+    await rewind();
+    assert.equal((await submit({ board: "hush", value: 0 }, userCookie)).status, 400);
+    assert.equal((await submit({ board: "twinlight-starfall", value: 3 }, userCookie)).status, 400);
+    assert.equal((await submit({ board: "ironyard-kills", value: 500 }, userCookie)).status, 400);
+    assert.equal((await submit({ board: "ironyard-wins", value: 2 }, userCookie)).status, 400);
+    assert.equal((await submit({ board: "hush", value: "999" }, userCookie)).status, 400);
+    assert.equal((await submit({ board: "chess", value: 5 }, userCookie)).status, 404);
+    assert.equal((await call("GET", "/api/scores/chess")).status, 404);
+  });
+
+  test("a game page can send text/plain (no preflight)", async () => {
+    await rewind();
+    const r = await call("POST", "/api/scores", {
+      body: JSON.stringify({ board: "heatsink", value: 4200, detail: "Wave 6" }),
+      cookie: userCookie,
+      headers: { "Content-Type": "text/plain" },
+    });
+    assert.equal(r.status, 201);
+  });
+
+  test("the overview lists every board with its top three, and members see their own places", async () => {
+    const all = await call("GET", "/api/scores");
+    assert.equal(all.json.data.boards.length, 9);
+    const hush = all.json.data.boards.find((b) => b.id === "hush");
+    assert.deepEqual([hush.gameName, hush.count, hush.top.length], ["Hush", 2, 2]);
+
+    assert.equal((await call("GET", "/api/scores/me")).status, 401);
+    const mine = await call("GET", "/api/scores/me", { cookie: userCookie });
+    const ids = mine.json.data.boards.map((b) => b.id);
+    assert.deepEqual(ids, ["hush", "heatsink", "twinlight-meadow", "ironyard-kills"]);
+    assert.equal(mine.json.data.boards.find((b) => b.id === "twinlight-meadow").rank, 2);
+  });
+
+  test("only an admin can remove an entry", async () => {
+    const board = await call("GET", "/api/scores/heatsink");
+    const id = board.json.data.entries[0].id;
+    assert.equal((await call("DELETE", `/api/scores/entry/${id}`, { cookie: userCookie })).status, 403);
+    assert.equal((await call("DELETE", `/api/scores/entry/${id}`, { cookie: adminCookie })).status, 200);
+    assert.equal((await call("GET", "/api/scores/heatsink")).json.data.count, 0);
+    assert.equal((await call("DELETE", "/api/scores/entry/nope", { cookie: adminCookie })).status, 400);
   });
 });
 

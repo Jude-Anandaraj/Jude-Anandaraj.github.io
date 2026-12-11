@@ -60,7 +60,7 @@ export default defineConfig(({ command, mode }) => {
           const index = path.join(dist, "index.html");
           if (!fs.existsSync(index)) return;
           fs.copyFileSync(index, path.join(dist, "404.html"));
-          for (const route of ["skills", "games", "upcoming", "education", "contact", "assets", "play", "projects", "signin", "signup", "profile", "admin"]) {
+          for (const route of ["skills", "games", "upcoming", "education", "contact", "assets", "play", "leaderboard", "leaderboard/hush", "leaderboard/twinlight", "leaderboard/heatsink", "leaderboard/ironyard", "projects", "signin", "signup", "profile", "admin"]) {
             fs.mkdirSync(path.join(dist, route), { recursive: true });
             fs.copyFileSync(index, path.join(dist, route, "index.html"));
           }

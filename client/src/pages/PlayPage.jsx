@@ -60,6 +60,10 @@ function Spotlight({ game }) {
               <Icon name="play" />
               Play in Browser
             </a>
+            <Link className="btn card-btn tertiary" to={`/leaderboard/${game.slug}`}>
+              <Icon name="trophy" />
+              Leaderboard
+            </Link>
             {game.howTo?.length > 0 && (
               <a className="btn card-btn tertiary" href="#how-to-play">
                 How to Play
@@ -148,12 +152,17 @@ export default function PlayPage() {
               <Icon name="download" /> No download
             </li>
             <li>
-              <Icon name="user" /> No account
+              <Icon name="user" /> No account needed
             </li>
             <li>
               <Icon name="phone" /> Desktop &amp; mobile
             </li>
           </ul>
+          <p className="play-lb-link">
+            <Link to="/leaderboard" className="btn secondary">
+              <Icon name="trophy" /> Leaderboards
+            </Link>
+          </p>
         </div>
       </header>
 

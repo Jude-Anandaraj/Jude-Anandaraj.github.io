@@ -57,6 +57,7 @@
   </main>
   <script src="../config.js"></script>
   <script src="../tracker.js" data-game="hush"></script>
+  <script src="../scores.js" data-game="hush"></script>
   <script>
   {
     const canvas = document.getElementById('game');
@@ -66,7 +67,7 @@
     const error = document.getElementById('error');
     const build = 'Build';
     // Change this on every new build, so a browser never mixes cached old files with new ones.
-    const v = '?v=20261207d';
+    const v = '?v=20261211a';
     const config = {
       dataUrl: build + '/WebGL.data.unityweb' + v,
       frameworkUrl: build + '/WebGL.framework.js.unityweb' + v,

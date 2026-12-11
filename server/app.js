@@ -14,6 +14,7 @@ import inquiryRoutes from "./routes/inquiryRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 import downloadRoutes from "./routes/downloadRoutes.js";
 import playRoutes from "./routes/playRoutes.js";
+import scoreRoutes from "./routes/scoreRoutes.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
 const app = express();
@@ -58,6 +59,7 @@ app.use("/api/inquiries", inquiryRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/downloads", downloadRoutes);
 app.use("/api/plays", playRoutes);
+app.use("/api/scores", scoreRoutes);
 
 // Unknown API URLs -> JSON 404
 app.use(["/api", "/auth"], notFound);

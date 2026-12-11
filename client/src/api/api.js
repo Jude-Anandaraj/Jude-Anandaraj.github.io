@@ -119,6 +119,13 @@ const api = {
     plays: () =>
       request(`/api/admin/plays?tz=${encodeURIComponent(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC")}`).then((r) => r.data),
   },
+  // Game leaderboards (public to read; saving happens on the game pages)
+  scores: {
+    overview: () => request("/api/scores").then((r) => r.data),
+    board: (id, limit = 50) => request(`/api/scores/${encodeURIComponent(id)}?limit=${limit}`).then((r) => r.data),
+    mine: () => request("/api/scores/me").then((r) => r.data),
+    remove: (entryId) => request(`/api/scores/entry/${entryId}`, { method: "DELETE" }),
+  },
   // Download links. The server requires sign-in; start() sends the token, so it works across domains.
   downloads: {
     mine: () => request("/api/downloads/mine").then((r) => r.data),

@@ -6,6 +6,7 @@ import Icon from "../components/Icon.jsx";
 import { useToast } from "../components/Toast.jsx";
 import { Field, PasswordField, StrengthMeter } from "./AuthPages.jsx";
 import { timeAgo } from "../admin/time.js";
+import { formatScore, ordinal } from "../data/scoreFormat.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const initialsOf = (name = "") =>
@@ -242,10 +243,60 @@ function MyDownloads({ items }) {
   );
 }
 
+/* ---------- Leaderboard places ---------- */
+function MyScores({ boards }) {
+  return (
+    <section className="profile-card" aria-labelledby="h-scores">
+      <header className="profile-card-head">
+        <span className="profile-card-icon">
+          <Icon name="trophy" />
+        </span>
+        <div>
+          <h2 id="h-scores">Your leaderboard places</h2>
+          <p>Your best in each browser game. Finish a run while signed in and it is saved.</p>
+        </div>
+      </header>
+
+      {boards === null ? (
+        <div className="skeleton-table" aria-label="Loading">
+          <span />
+        </div>
+      ) : boards.length === 0 ? (
+        <div className="empty-panel">
+          <Icon name="trophy" />
+          <h3>No scores yet</h3>
+          <p>
+            Pick a game on the <Link to="/play">Play Online</Link> page. Your scores show up on the{" "}
+            <Link to="/leaderboard">leaderboards</Link>.
+          </p>
+        </div>
+      ) : (
+        <ul className="profile-scores">
+          {boards.map((b) => (
+            <li key={b.id}>
+              <Link to={`/leaderboard/${b.game}${b.id === b.game ? "" : `?board=${b.id}`}`}>
+                <small>
+                  {b.gameName}
+                  {b.gameName !== b.label ? ` · ${b.label}` : ""}
+                </small>
+                <strong>{formatScore(b.value, b.unit)}</strong>
+                <em>
+                  {ordinal(b.rank)} of {b.count}
+                </em>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 /** /profile - signed-in users (and the admin) manage their own account */
 export default function ProfilePage() {
   const { user, isAdmin, updateUser } = useAuth();
   const [downloads, setDownloads] = useState(null);
+  const [scores, setScores] = useState(null);
 
   useEffect(() => {
     document.title = "My Profile | JGR Studios";
@@ -253,6 +304,10 @@ export default function ProfilePage() {
       .mine()
       .then(setDownloads)
       .catch(() => setDownloads([]));
+    api.scores
+      .mine()
+      .then((d) => setScores(d.boards))
+      .catch(() => setScores([]));
     return () => {
       document.title = "JGR Studios | Portfolio";
     };
@@ -302,6 +357,7 @@ export default function ProfilePage() {
           </header>
           <DetailsForm key={`${user.name}|${user.email}`} user={user} onSaved={updateUser} />
           <PasswordForm />
+          <MyScores boards={scores} />
           <MyDownloads items={downloads} />
         </div>
       </div>
