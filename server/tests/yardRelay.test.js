@@ -43,6 +43,22 @@ function client(path = "/yard", headers = {}) {
 }
 
 describe("Ironyard relay", () => {
+  test("a short burst over the rate limit is skipped, but a flood ends the connection", async () => {
+    const burst = client(), flood = client();
+    await Promise.all([burst.open(), flood.open()]);
+    // 140 a second is allowed: 200 at once goes over, so some are skipped, and the player stays connected
+    for (let i = 0; i < 200; i++) burst.send({ t: "status" });
+    await new Promise((r) => setTimeout(r, 700)); // the allowance refills over time
+    burst.send({ t: "host", name: "Still here" });
+    assert.equal((await burst.until("room")).t, "room");
+    assert.equal(burst.ws.readyState, WebSocket.OPEN);
+    // Far more than twice the limit at once is a flood
+    const closed = new Promise((resolve) => flood.ws.once("close", (code) => resolve(code)));
+    for (let i = 0; i < 400; i++) flood.send({ t: "status" });
+    assert.equal(await closed, 1008);
+    burst.ws.close();
+  });
+
   test("a host and two friends share a room, see the roster and every message", async () => {
     const host = client(), a = client("/yard", { Origin: ORIGIN }), b = client();
     await Promise.all([host.open(), a.open(), b.open()]);

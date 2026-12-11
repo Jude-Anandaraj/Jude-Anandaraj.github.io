@@ -83,7 +83,11 @@ export function attachHeatRelay(server, { origins = [] } = {}) {
       const now = Date.now();
       ws.tokens = Math.min(RATE, ws.tokens + ((now - ws.last) / 1000) * RATE);
       ws.last = now;
-      if (--ws.tokens < 0) return ws.close(1008, "Too many messages");
+      // A short burst over the limit only skips messages; far over it (a flood) ends the connection
+      if (--ws.tokens < 0) {
+        if (ws.tokens < -RATE) return ws.close(1008, "Too many messages");
+        return;
+      }
       if (isBinary) return;
 
       let msg;
