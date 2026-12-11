@@ -122,7 +122,9 @@ const api = {
   // Game leaderboards (public to read; saving happens on the game pages)
   scores: {
     overview: () => request("/api/scores").then((r) => r.data),
-    board: (id, limit = 50) => request(`/api/scores/${encodeURIComponent(id)}?limit=${limit}`).then((r) => r.data),
+    // period: "all" (default), "month" or "week"; only best-run boards narrow by period
+    board: (id, { limit = 50, period = "all" } = {}) =>
+      request(`/api/scores/${encodeURIComponent(id)}?limit=${limit}&period=${period}`).then((r) => r.data),
     mine: () => request("/api/scores/me").then((r) => r.data),
     remove: (entryId) => request(`/api/scores/entry/${entryId}`, { method: "DELETE" }),
   },

@@ -9,6 +9,12 @@ const paths = {
       <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
     </>
   ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </>
+  ),
   up: <path d="M12 19V5M6 11l6-6 6 6" />,
   mail: (
     <>

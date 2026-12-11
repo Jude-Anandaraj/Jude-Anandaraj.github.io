@@ -653,6 +653,36 @@ describe("leaderboards", () => {
     assert.equal(mine.json.data.boards.find((b) => b.id === "twinlight-meadow").rank, 2);
   });
 
+  test("the overview adds up players and runs, and lists the latest records", async () => {
+    const { stats, recent } = (await call("GET", "/api/scores")).json.data;
+    assert.equal(stats.players, 2);
+    assert.equal(stats.boards, 9);
+    assert.ok(stats.runs >= 8, "every run counts, not only the best");
+    assert.ok(recent.length > 0 && recent.length <= 8);
+    const times = recent.map((e) => new Date(e.achievedAt).getTime());
+    assert.deepEqual(times, [...times].sort((x, y) => y - x), "newest first");
+    assert.ok(recent.every((e) => e.board && e.name && !String(e.name).includes("@")));
+  });
+
+  test("a best-run board can show only recent records; a total board ignores the period", async () => {
+    // The admin's Hush best was set long ago
+    const admin = await User.findOne({ role: "admin" });
+    await Score.updateOne({ board: "hush", user: admin._id }, { achievedAt: new Date(Date.now() - 40 * 24 * 3600 * 1000) });
+
+    const all = (await call("GET", "/api/scores/hush")).json.data;
+    assert.deepEqual([all.period, all.count, all.total], ["all", 2, 2]);
+    assert.ok(all.runs >= 4);
+
+    const week = (await call("GET", "/api/scores/hush?period=week", { cookie: adminCookie })).json.data;
+    assert.deepEqual([week.period, week.count, week.total], ["week", 1, 2]);
+    assert.deepEqual(week.entries.map((e) => e.value), [900]);
+    assert.equal(week.me, null, "the old record is not in this week");
+
+    const kills = (await call("GET", "/api/scores/ironyard-kills?period=week")).json.data;
+    assert.equal(kills.period, "all");
+    assert.equal((await call("GET", "/api/scores/hush?period=decade")).json.data.period, "all");
+  });
+
   test("only an admin can remove an entry", async () => {
     const board = await call("GET", "/api/scores/heatsink");
     const id = board.json.data.entries[0].id;

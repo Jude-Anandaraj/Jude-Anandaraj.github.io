@@ -4,6 +4,9 @@ import ApiError from "../utils/ApiError.js";
 // A member can send a result to the same board at most this often (a run takes far longer)
 const MIN_GAP_MS = 2000;
 const MAX_LIMIT = 50;
+const DAY = 24 * 60 * 60 * 1000;
+/** Best-run boards can be narrowed to records set recently; totals always count every match */
+const PERIODS = { week: 7 * DAY, month: 30 * DAY };
 
 /* The tracker-style game pages may send text/plain (no CORS preflight), so the body can be a string */
 function readBody(req) {
@@ -33,10 +36,11 @@ export function publicName(name) {
 const sortFor = (cfg) => ({ value: cfg.order === "desc" ? -1 : 1, achievedAt: 1, _id: 1 });
 
 /** 1 + how many entries are ahead (better value, or the same value reached earlier) */
-async function rankOf(board, cfg, entry) {
+async function rankOf(board, cfg, entry, extra = {}) {
   const better = cfg.order === "desc" ? { $gt: entry.value } : { $lt: entry.value };
   const ahead = await Score.countDocuments({
     board,
+    ...extra,
     $or: [{ value: better }, { value: entry.value, achievedAt: { $lt: entry.achievedAt } }],
   });
   return ahead + 1;
@@ -107,25 +111,42 @@ export async function submitScore(req, res) {
 }
 
 /**
- * GET /api/scores/:board?limit=20  (public; a signed-in member also gets their own place)
+ * GET /api/scores/:board?limit=20&period=all|month|week  (public; a signed-in member also gets their own place)
+ * period narrows a best-run board to records set in the last 7 or 30 days.
  */
 export async function getBoard(req, res) {
   const cfg = boardOr404(req.params.board);
   const board = req.params.board;
   const limit = Math.min(MAX_LIMIT, Math.max(1, Number.parseInt(req.query.limit, 10) || 20));
   const userId = req.user?._id;
+  const period = cfg.kind === "best" && Object.hasOwn(PERIODS, req.query.period) ? req.query.period : "all";
+  const extra = period === "all" ? {} : { achievedAt: { $gte: new Date(Date.now() - PERIODS[period]) } };
+  const match = { board, ...extra };
 
-  const [entries, count, mine] = await Promise.all([
-    Score.find({ board }).sort(sortFor(cfg)).limit(limit).populate("user", "name").lean(),
-    Score.countDocuments({ board }),
-    userId ? Score.findOne({ board, user: userId }).populate("user", "name").lean() : null,
+  const [entries, count, total, mine, sums] = await Promise.all([
+    Score.find(match).sort(sortFor(cfg)).limit(limit).populate("user", "name").lean(),
+    Score.countDocuments(match),
+    period === "all" ? null : Score.countDocuments({ board }),
+    userId ? Score.findOne({ ...match, user: userId }).populate("user", "name").lean() : null,
+    Score.aggregate([{ $match: { board } }, { $group: { _id: null, runs: { $sum: "$runs" } } }]),
   ]);
 
   const rows = entries.map((e, i) => row(e, i + 1, userId));
   let me = rows.find((r) => r.you) || null;
-  if (!me && mine) me = row(mine, await rankOf(board, cfg, mine), userId);
+  if (!me && mine) me = row(mine, await rankOf(board, cfg, mine, extra), userId);
 
-  res.json({ success: true, data: { board: { id: board, ...cfg }, count, entries: rows, me } });
+  res.json({
+    success: true,
+    data: {
+      board: { id: board, ...cfg },
+      period,
+      count,
+      total: total ?? count,
+      runs: sums[0]?.runs || 0,
+      entries: rows,
+      me,
+    },
+  });
 }
 
 /**
@@ -133,16 +154,37 @@ export async function getBoard(req, res) {
  * Every board with its top three, for the leaderboard page and the play page.
  */
 export async function getOverview(req, res) {
-  const boards = await Promise.all(
-    boardList().map(async (b) => {
-      const [top, count] = await Promise.all([
-        Score.find({ board: b.id }).sort(sortFor(b)).limit(3).populate("user", "name").lean(),
-        Score.countDocuments({ board: b.id }),
-      ]);
-      return { ...b, count, top: top.map((e, i) => row(e, i + 1, req.user?._id)) };
-    }),
-  );
-  res.json({ success: true, data: { boards } });
+  const userId = req.user?._id;
+  const [boards, sums, players, latest] = await Promise.all([
+    Promise.all(
+      boardList().map(async (b) => {
+        const [top, count] = await Promise.all([
+          Score.find({ board: b.id }).sort(sortFor(b)).limit(3).populate("user", "name").lean(),
+          Score.countDocuments({ board: b.id }),
+        ]);
+        return { ...b, count, top: top.map((e, i) => row(e, i + 1, userId)) };
+      }),
+    ),
+    Score.aggregate([{ $group: { _id: "$board", runs: { $sum: "$runs" } } }]),
+    Score.distinct("user"),
+    // The newest results across every board, for the "Latest records" feed
+    Score.find().sort({ achievedAt: -1 }).limit(8).populate("user", "name").lean(),
+  ]);
+
+  const runsBy = new Map(sums.map((x) => [x._id, x.runs]));
+  for (const b of boards) b.runs = runsBy.get(b.id) || 0;
+  const recent = latest
+    .filter((e) => Object.hasOwn(BOARDS, e.board))
+    .map((e) => ({ ...row(e, null, userId), board: e.board }));
+
+  res.json({
+    success: true,
+    data: {
+      boards,
+      stats: { players: players.length, runs: boards.reduce((n, b) => n + b.runs, 0), boards: boards.length },
+      recent,
+    },
+  });
 }
 
 /**
